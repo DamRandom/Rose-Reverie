@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Rosé Reverie | L'élégance dans chaque détail",
   description:
-    "Découvrez l'univers raffiné de Rosé Reverie, où chaque détail respire l'élégance et la beauté.",
+    "Découvrez l'univers raffiné de Rosé Reverie — salon de coiffure & beauté où chaque détail respire l'élégance et le luxe.",
+  keywords: ["salon de beauté", "coiffure", "rose reverie", "luxe", "beauté"],
 };
+
+import { Providers } from "@/app/providers";
 
 export default function RootLayout({
   children,
@@ -26,12 +33,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0C1212] text-[#BFADB4]`}
+        className={`${cormorant.variable} ${dmSans.variable} font-sans antialiased bg-background text-foreground`}
       >
-        <Navbar />
-        <main>{children}</main>
+        <Providers>
+          <Navbar />
+          <main>{children}</main>
+        </Providers>
       </body>
     </html>
   );

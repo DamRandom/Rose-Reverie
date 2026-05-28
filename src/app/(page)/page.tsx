@@ -1,108 +1,82 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Navbar from "@/components/Navbar";
-import HeroImage from "@/components/HeroImage";
-import AboutUs from "./modules/AboutUs";
-import SalonHistoryDesktop from "./modules/SalonHistoryDesktop";
-import SalonHistoryMobile from "./modules/SalonHistoryMobile";
-import Footer from "@/components/Footer";
-import HairServices from "./modules/HairServices";
-import VideoSection from "./modules/VideoSection";
-import Spinner from "@/components/Spinner";
-import OurTeamDesktop from "./modules/OurTeamDesktop";
-import OurTeamMobile from "./modules/OurTeamMobile";
-import Feedback from "./modules/Feedback";
-import TikTokModal from "@/components/TikTokModal";
+import dynamic from "next/dynamic";
+
+// Layout
+import Footer from "@/components/layout/Footer";
+import HeroSection from "@/components/sections/HeroSection";
+
+// UI
+import Spinner from "@/components/ui/Spinner";
+
+// Dynamic Imports for performance optimization
+const AboutSection = dynamic(() => import("@/components/sections/AboutSection"));
+const SalonHistorySection = dynamic(() => import("@/components/sections/SalonHistorySection"));
+const ServicesSection = dynamic(() => import("@/components/sections/ServicesSection"));
+const VideoSection = dynamic(() => import("@/components/sections/VideoSection"));
+const TeamSection = dynamic(() => import("@/components/sections/TeamSection"));
+const TestimonialsSection = dynamic(() => import("@/components/sections/TestimonialsSection"));
+const BookingSection = dynamic(() => import("@/components/sections/BookingSection"));
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Simulate initial loading
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-
+    // Reduced fake loading time for a smoother, faster entry
+    const timer = setTimeout(() => setLoading(false), 800);
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    // Prevent execution on the server side
-    if (typeof window !== "undefined") {
-      const checkScreenSize = () => {
-        setIsMobile(window.innerWidth < 768);
-      };
-
-      checkScreenSize();
-      window.addEventListener("resize", checkScreenSize);
-
-      return () => {
-        window.removeEventListener("resize", checkScreenSize);
-      };
-    }
-  }, []);
-
-  if (loading) {
-    return <Spinner />;
-  }
+  if (loading) return <Spinner />;
 
   return (
-    <div className="min-h-screen bg-[#0C1212] text-[#BFADB4] font-[family-name:var(--font-geist-sans)]">
-      {/* Hero Section */}
-      <header className="relative">
-        <Navbar />
-        <div className="overflow-hidden">
-          <HeroImage />
-        </div>
-      </header>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
 
-      <TikTokModal />
+      {/* ── Hero ────────────────────── */}
+      <HeroSection />
 
-      {/* About Section */}
-      <section id="about" className="py-8 px-4 sm:px-6 lg:px-8">
-        <AboutUs />
-      </section>
+      {/* ── About ───────────────────── */}
+      <AboutSection />
 
-      {/* Parallax Section with Salon History and Services */}
-      <section
-        id="services"
-        className="relative bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/Pink&White/girl-2189247.jpg')",
-          backgroundSize: "cover",
-        }}
-      >
-        <div className="bg-black bg-opacity-70 py-12 px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            {isMobile ? <SalonHistoryMobile /> : <SalonHistoryDesktop />}
-          </div>
-          <div>
-            <HairServices />
-          </div>
-        </div>
-      </section>
+      {/* ── History ─────────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
+        <SalonHistorySection />
+      </div>
 
-      {/* Video Section */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8">
+      {/* ── Services ────────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
+        <ServicesSection />
+      </div>
+
+      {/* ── Videos ──────────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
         <VideoSection />
-      </section>
+      </div>
 
-      {/* Our Team Section (Responsive) */}
-      <section id="team" className="py-8 px-4 sm:px-6 lg:px-8">
-        {isMobile ? <OurTeamMobile /> : <OurTeamDesktop />}
-      </section>
+      {/* ── Team ────────────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
+        <TeamSection />
+      </div>
 
-      {/* Feedback Section */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8">
-        <Feedback />
-      </section>
+      {/* ── Testimonials ────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
+        <TestimonialsSection />
+      </div>
 
-      {/* Footer */}
-      <footer id="contact" className="border-t-4 border-[#824E5F]">
-        <Footer />
-      </footer>
+      {/* ── Booking ─────────────────── */}
+      <div className="relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-px bg-border" />
+        <BookingSection />
+      </div>
+
+      {/* ── Footer ──────────────────── */}
+      <Footer />
     </div>
   );
 }
