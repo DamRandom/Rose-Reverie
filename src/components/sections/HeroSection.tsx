@@ -15,7 +15,11 @@ const stagger = {
   },
   item: {
     hidden: { opacity: 0, y: 40 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+    },
   },
 };
 
@@ -25,11 +29,14 @@ const HeroSection = () => {
   return (
     <section className="relative w-full min-h-screen flex overflow-hidden">
       {/* ── LEFT PANEL — Text ─────────────────────── */}
-      <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 sm:px-14 lg:px-20 pt-32 pb-20 lg:pt-0 lg:pb-0">
+      <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 sm:px-14 lg:px-20 pt-32 pb-20 lg:pt-40 lg:pb-20">
         {/* Ambient glow behind text */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(166,101,101,0.07) 0%, transparent 70%)" }}
+          style={{
+            background:
+              "radial-gradient(circle, rgba(166,101,101,0.07) 0%, transparent 70%)",
+          }}
         />
 
         <motion.div
@@ -38,22 +45,11 @@ const HeroSection = () => {
           animate="show"
           className="relative flex flex-col gap-8 max-w-lg"
         >
-          {/* Eyebrow */}
-          <motion.div variants={stagger.item} className="flex items-center gap-4">
-            <span className="block w-8 h-px" style={{ background: "var(--color-primary)" }} />
-            <span
-              className="font-sans text-[0.65rem] uppercase tracking-[0.3em]"
-              style={{ color: "var(--color-primary)" }}
-            >
-              {t.hero.eyebrow}
-            </span>
-          </motion.div>
-
           {/* Main heading */}
           <div className="overflow-hidden">
             <motion.h1
               variants={stagger.item}
-              className="font-serif font-light leading-none"
+              className="font-serif font-light leading-[0.8]"
               style={{
                 fontSize: "clamp(4rem, 10vw, 8rem)",
                 color: "var(--color-fg)",
@@ -64,11 +60,14 @@ const HeroSection = () => {
             </motion.h1>
           </div>
 
-          <div className="overflow-hidden -mt-6">
+          <div className="overflow-hidden -mt-10">
             <motion.p
               variants={stagger.item}
-              className="font-serif font-light italic leading-none text-gradient"
-              style={{ fontSize: "clamp(3.5rem, 9vw, 7rem)", letterSpacing: "-0.01em" }}
+              className="font-serif font-light italic leading-[0.8] text-gradient"
+              style={{
+                fontSize: "clamp(3.5rem, 9vw, 7rem)",
+                letterSpacing: "-0.01em",
+              }}
             >
               Reverie
             </motion.p>
@@ -84,10 +83,16 @@ const HeroSection = () => {
           </motion.p>
 
           {/* CTAs */}
-          <motion.div variants={stagger.item} className="flex flex-col sm:flex-row gap-4 mt-2">
+          <motion.div
+            variants={stagger.item}
+            className="flex flex-col sm:flex-row gap-4 mt-2"
+          >
             <a href="#booking" className="btn-primary">
               {t.nav.book}
-              <span className="block w-4 h-px ml-1" style={{ background: "var(--color-bg)" }} />
+              <span
+                className="block w-4 h-px ml-1"
+                style={{ background: "var(--color-bg)" }}
+              />
             </a>
             <a href="#about" className="btn-ghost">
               {t.hero.cta1}
@@ -106,9 +111,7 @@ const HeroSection = () => {
               { value: "3+", label: "Expertes" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-1">
-                <p
-                  className="font-serif text-2xl font-light text-gradient"
-                >
+                <p className="font-serif text-2xl font-light text-gradient">
                   {stat.value}
                 </p>
                 <p
@@ -161,7 +164,9 @@ const HeroSection = () => {
           transition={{ duration: 1, delay: 1.5 }}
           className="absolute bottom-16 right-12 glass-panel-dark rounded-2xl p-5 text-right"
         >
-          <p className="font-serif text-3xl font-light italic text-gradient">Est.</p>
+          <p className="font-serif text-3xl font-light italic text-gradient">
+            Est.
+          </p>
           <p
             className="font-sans text-[0.6rem] uppercase tracking-[0.3em] mt-1"
             style={{ color: "var(--color-muted)" }}
@@ -200,7 +205,10 @@ const HeroSection = () => {
           animate={{ scaleY: [1, 1.4, 1] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           className="w-px h-10 origin-top"
-          style={{ background: "linear-gradient(to bottom, var(--color-primary), transparent)" }}
+          style={{
+            background:
+              "linear-gradient(to bottom, var(--color-primary), transparent)",
+          }}
         />
         <span
           className="font-sans text-[0.6rem] uppercase tracking-[0.25em]"

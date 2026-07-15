@@ -98,7 +98,7 @@ const HairServices = () => {
                 <h3 className="text-2xl font-serif font-bold text-foreground mb-4">{service.name}</h3>
                 
                 {/* Description – hidden by default, revealed on hover */}
-                <p className="text-muted text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 max-h-0 group-hover:max-h-40 overflow-hidden transition-all">
+                <p className="text-muted text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 max-h-0 group-hover:max-h-40 overflow-hidden">
                   {service.description}
                 </p>
                 

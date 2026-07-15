@@ -4,38 +4,18 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { useLanguage } from "@/context/LanguageContext";
 
-const services = [
-  {
-    name: "Coupe de Cheveux",
-    nameEn: "Haircut",
-    numeral: "I",
-    description:
-      "Des coupes modernes et élégantes, conçues pour refléter votre personnalité unique. Réalisées avec une précision artistique par nos experts.",
-    image: "/images/Pink&White/girl-2189247.jpg",
-    size: "large", // spans 2 rows
-  },
-  {
-    name: "Coiffure & Style",
-    nameEn: "Styling",
-    numeral: "II",
-    description:
-      "Transformez vos cheveux en une œuvre d'art. Pour chaque occasion, nos experts subliment votre beauté naturelle.",
-    image: "/images/Pink&White/pink-hair-1450045.jpg",
-    size: "small",
-  },
-  {
-    name: "Coloration",
-    nameEn: "Color",
-    numeral: "III",
-    description:
-      "Techniques de pointe et produits haut de gamme pour des couleurs vibrantes, durables et parfaitement adaptées à votre teint.",
-    image: "/images/Pink&White/woman-2593366.jpg",
-    size: "small",
-  },
+const images = [
+  "/images/Pink&White/girl-2189247.jpg",
+  "/images/Pink&White/pink-hair-1450045.jpg",
+  "/images/Pink&White/woman-2593366.jpg",
 ];
+const numerals = ["I", "II", "III"];
 
 const ServicesSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="services" className="relative py-32 lg:py-40 overflow-hidden">
       {/* Ambient glow */}
@@ -62,7 +42,7 @@ const ServicesSection = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col gap-6">
-            <SectionLabel label="Nos Services" />
+            <SectionLabel label={t.services.label} />
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -71,8 +51,8 @@ const ServicesSection = () => {
               className="font-serif font-light leading-[1.05]"
               style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", color: "var(--color-fg)" }}
             >
-              L&apos;art de la{" "}
-              <em className="text-gradient not-italic">beauté</em>
+              {t.services.title1}
+              <em className="text-gradient not-italic">{t.services.title2}</em>
             </motion.h2>
           </div>
 
@@ -84,7 +64,7 @@ const ServicesSection = () => {
             className="font-sans text-sm leading-loose max-w-xs"
             style={{ color: "var(--color-muted)" }}
           >
-            Chaque service est une invitation à vous révéler, avec soin et passion.
+            {t.services.desc}
           </motion.p>
         </div>
 
@@ -100,8 +80,8 @@ const ServicesSection = () => {
             style={{ height: "min(70vh, 580px)" }}
           >
             <Image
-              src={services[0].image}
-              alt={services[0].name}
+              src={images[0]}
+              alt={t.services.items[0].name}
               fill
               className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             />
@@ -118,7 +98,7 @@ const ServicesSection = () => {
               className="absolute top-8 right-8 font-serif text-6xl font-light leading-none select-none"
               style={{ color: "rgba(166,101,101,0.2)" }}
             >
-              {services[0].numeral}
+              {numerals[0]}
             </div>
 
             <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
@@ -126,19 +106,19 @@ const ServicesSection = () => {
                 className="font-sans text-[0.65rem] uppercase tracking-[0.25em] mb-3"
                 style={{ color: "var(--color-primary)" }}
               >
-                {services[0].nameEn}
+                {t.services.items[0].nameEn}
               </p>
               <h3
                 className="font-serif text-3xl md:text-4xl font-light mb-4"
                 style={{ color: "var(--color-fg)" }}
               >
-                {services[0].name}
+                {t.services.items[0].name}
               </h3>
               <p
                 className="font-sans text-sm leading-loose max-w-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75"
                 style={{ color: "var(--color-muted)" }}
               >
-                {services[0].description}
+                {t.services.items[0].desc}
               </p>
               <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
                 <span
@@ -154,7 +134,7 @@ const ServicesSection = () => {
 
           {/* Small cards — col 8–12 */}
           <div className="md:col-span-5 flex flex-col gap-4 md:gap-5">
-            {services.slice(1).map((service, i) => (
+            {t.services.items.slice(1).map((service, i) => (
               <motion.div
                 key={service.nameEn}
                 initial={{ opacity: 0, y: 40 }}
@@ -165,7 +145,7 @@ const ServicesSection = () => {
                 style={{ minHeight: "260px" }}
               >
                 <Image
-                  src={service.image}
+                  src={images[i + 1]}
                   alt={service.name}
                   fill
                   className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -183,7 +163,7 @@ const ServicesSection = () => {
                   className="absolute top-5 right-5 font-serif text-4xl font-light leading-none select-none"
                   style={{ color: "rgba(166,101,101,0.2)" }}
                 >
-                  {service.numeral}
+                  {numerals[i + 1]}
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 ease-out">
@@ -203,7 +183,7 @@ const ServicesSection = () => {
                     className="font-sans text-xs leading-loose mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75"
                     style={{ color: "var(--color-muted)" }}
                   >
-                    {service.description}
+                    {service.desc}
                   </p>
                 </div>
               </motion.div>

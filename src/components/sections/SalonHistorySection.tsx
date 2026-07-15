@@ -3,29 +3,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
-
-const milestones = [
-  {
-    year: "2025",
-    title: "La Fondation",
-    description:
-      "Rosé Reverie ouvre ses portes avec une vision : créer un sanctuaire de beauté alliant luxe et accessibilité.",
-  },
-  {
-    year: "2025",
-    title: "L'Expansion",
-    description:
-      "Notre équipe d'expertes grandit, apportant de nouvelles techniques et une passion renouvelée pour l'art capillaire.",
-  },
-  {
-    year: "2025",
-    title: "La Reconnaissance",
-    description:
-      "Rosé Reverie devient une référence locale, reconnue pour son excellence et son attention aux moindres détails.",
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 const SalonHistorySection = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="relative py-32 lg:py-40 overflow-hidden">
       {/* Decorative number */}
@@ -45,7 +27,7 @@ const SalonHistorySection = () => {
 
           {/* Left: Title */}
           <div className="flex flex-col gap-8 lg:sticky lg:top-32">
-            <SectionLabel label="Notre Histoire & Mission" />
+            <SectionLabel label={t.history.label} />
 
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -55,8 +37,8 @@ const SalonHistorySection = () => {
               className="font-serif font-light leading-[1.05]"
               style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", color: "var(--color-fg)" }}
             >
-              Notre{" "}
-              <em className="text-gradient not-italic">Histoire</em>
+              {t.history.title1}
+              <em className="text-gradient not-italic">{t.history.title2}</em>
             </motion.h2>
 
             <motion.div
@@ -76,8 +58,7 @@ const SalonHistorySection = () => {
               className="font-sans text-sm leading-loose"
               style={{ color: "var(--color-muted)" }}
             >
-              Fondé en 2025, Rosé Reverie est né d&apos;une passion profonde pour l&apos;art de la
-              beauté et du désir de créer un espace où chaque cliente se sent unique et valorisée.
+              {t.history.p1}
             </motion.p>
 
             {/* Mission blockquote */}
@@ -93,8 +74,7 @@ const SalonHistorySection = () => {
                 className="font-serif text-xl font-light italic leading-relaxed"
                 style={{ color: "rgba(240,235,235,0.75)" }}
               >
-                &ldquo;Nous aspirons à devenir un leader dans l&apos;industrie de la beauté, en
-                mettant en avant des valeurs d&apos;inclusivité et de bien-être.&rdquo;
+                &ldquo;{t.history.quote}&rdquo;
               </p>
             </motion.blockquote>
 
@@ -108,9 +88,9 @@ const SalonHistorySection = () => {
               style={{ borderTop: "1px solid var(--color-border)" }}
             >
               {[
-                { value: "100%", label: "Satisfaction" },
-                { value: "3+", label: "Expertes" },
-                { value: "∞", label: "Passion" },
+                { value: "100%", label: t.history.stats.sat },
+                { value: "3+", label: t.history.stats.exp },
+                { value: "∞", label: t.history.stats.passion },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">
                   <p className="font-serif text-2xl font-light text-gradient">{stat.value}</p>
@@ -133,7 +113,7 @@ const SalonHistorySection = () => {
               style={{ background: "var(--color-border)" }}
             />
 
-            {milestones.map((milestone, i) => (
+            {t.history.milestones.map((milestone, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, x: 30 }}
@@ -180,7 +160,7 @@ const SalonHistorySection = () => {
                     className="font-sans text-sm leading-loose"
                     style={{ color: "var(--color-muted)" }}
                   >
-                    {milestone.description}
+                    {milestone.desc}
                   </p>
                 </div>
               </motion.div>

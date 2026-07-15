@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { Locale } from "@/locales/dictionaries";
@@ -63,19 +64,15 @@ const Navbar = () => {
         <div className="container mx-auto px-6 lg:px-16 flex items-center justify-between">
           
           {/* ── Left: Logo ── */}
-          <Link href="/" className="group flex items-center gap-2 z-50 relative">
-            <span
-              className="font-serif text-2xl tracking-[0.2em] font-light transition-colors duration-300"
-              style={{ color: "var(--color-fg)" }}
-            >
-              ROSÉ
-            </span>
-            <span
-              className="font-serif text-2xl tracking-[0.1em] font-light italic transition-colors duration-300"
-              style={{ color: "var(--color-primary)" }}
-            >
-              Reverie
-            </span>
+          <Link href="/" className="group flex items-center z-50 relative w-48 h-12 sm:w-64 sm:h-16 lg:w-72 lg:h-20">
+            <span className="sr-only">ROSÉ Reverie</span>
+            <Image
+              src="/logo/logo1.png"
+              alt="Rosé Reverie"
+              fill
+              className="object-contain object-left"
+              priority
+            />
           </Link>
 
           {/* ── Center: Links (Desktop) ── */}

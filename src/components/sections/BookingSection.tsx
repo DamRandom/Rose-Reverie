@@ -15,13 +15,7 @@ const BookingSection = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
-  const servicesList = [
-    "Coupe & Coiffage",
-    "Coloration Complète",
-    "Balayage Signature",
-    "Soin Profond",
-    "Manucure Classique",
-  ];
+  const servicesList = t.booking.servicesList;
 
   const timeSlots = ["10:00", "11:30", "14:00", "15:30", "17:00"];
 
@@ -140,7 +134,7 @@ const BookingSection = () => {
                     </div>
                     <div className="mt-8 pt-6 border-t flex justify-end" style={{ borderColor: "var(--color-border)" }}>
                       <button onClick={handleNext} disabled={!service} className="btn-ghost disabled:opacity-30 disabled:pointer-events-none">
-                        Suivant <ChevronRight size={14} />
+                      {t.booking.next} <ChevronRight size={14} />
                       </button>
                     </div>
                   </motion.div>
@@ -188,9 +182,9 @@ const BookingSection = () => {
                     </div>
                     
                     <div className="mt-8 pt-6 border-t flex justify-between" style={{ borderColor: "var(--color-border)" }}>
-                      <button onClick={() => setStep(1)} className="font-sans text-xs uppercase tracking-widest" style={{ color: "var(--color-muted)" }}>Retour</button>
+                      <button onClick={() => setStep(1)} className="font-sans text-xs uppercase tracking-widest" style={{ color: "var(--color-muted)" }}>{t.booking.back}</button>
                       <button onClick={handleNext} disabled={!date || !time} className="btn-ghost disabled:opacity-30 disabled:pointer-events-none">
-                        Suivant <ChevronRight size={14} />
+                        {t.booking.next} <ChevronRight size={14} />
                       </button>
                     </div>
                   </motion.div>
@@ -215,12 +209,12 @@ const BookingSection = () => {
 
                       {/* Summary Box */}
                       <div className="mt-4 p-4 rounded-xl" style={{ background: "rgba(24,37,38,0.5)", border: "1px solid var(--color-border)" }}>
-                         <p className="font-sans text-xs mb-2" style={{ color: "var(--color-fg)" }}><strong>Service:</strong> {service}</p>
-                         <p className="font-sans text-xs" style={{ color: "var(--color-fg)" }}><strong>Date:</strong> {date} à {time}</p>
+                         <p className="font-sans text-xs mb-2" style={{ color: "var(--color-fg)" }}><strong>{t.booking.serviceLabel}</strong> {service}</p>
+                         <p className="font-sans text-xs" style={{ color: "var(--color-fg)" }}><strong>{t.booking.dateLabel}</strong> {date} {t.booking.at} {time}</p>
                       </div>
 
                       <div className="mt-auto pt-6 border-t flex justify-between items-center" style={{ borderColor: "var(--color-border)" }}>
-                        <button type="button" onClick={() => setStep(2)} className="font-sans text-xs uppercase tracking-widest" style={{ color: "var(--color-muted)" }}>Retour</button>
+                        <button type="button" onClick={() => setStep(2)} className="font-sans text-xs uppercase tracking-widest" style={{ color: "var(--color-muted)" }}>{t.booking.back}</button>
                         <button type="submit" className="btn-primary">
                           {t.booking.confirm}
                         </button>

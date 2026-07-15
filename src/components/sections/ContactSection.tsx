@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { FaInstagram, FaTiktok, FaFacebook } from "react-icons/fa";
+import { useLanguage } from "@/context/LanguageContext";
 
 const socials = [
   { icon: FaInstagram, href: "#", label: "Instagram" },
@@ -14,6 +15,7 @@ const socials = [
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const { t } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +53,7 @@ const ContactSection = () => {
           {/* ── Left: Info ──────────────────── */}
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-6">
-              <SectionLabel label="Contact & Réservation" />
+              <SectionLabel label={t.contact.label} />
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -60,8 +62,8 @@ const ContactSection = () => {
                 className="font-serif font-light leading-[1.05]"
                 style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", color: "var(--color-fg)" }}
               >
-                Prenez{" "}
-                <em className="text-gradient not-italic">rendez-vous</em>
+                {t.contact.title1}
+                <em className="text-gradient not-italic">{t.contact.title2}</em>
               </motion.h2>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -71,8 +73,7 @@ const ContactSection = () => {
                 className="font-sans text-sm leading-loose"
                 style={{ color: "var(--color-muted)" }}
               >
-                Votre expérience chez Rosé Reverie commence ici. Laissez-nous un message et nous
-                vous répondrons dans les plus brefs délais.
+                {t.contact.desc}
               </motion.p>
             </div>
 
@@ -85,9 +86,9 @@ const ContactSection = () => {
               className="flex flex-col gap-6"
             >
               {[
-                { label: "Email", value: "contact@rose-reverie.com", href: "mailto:contact@rose-reverie.com" },
-                { label: "Téléphone", value: "+1 (234) 567-890", href: "tel:+1234567890" },
-                { label: "Adresse", value: "Paris, France", href: "#" },
+                { label: t.contact.emailLabel, value: "contact@rose-reverie.com", href: "mailto:contact@rose-reverie.com" },
+                { label: t.contact.phoneLabel, value: "+1 (234) 567-890", href: "tel:+1234567890" },
+                { label: t.contact.addressLabel, value: "Paris, France", href: "#" },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col gap-1">
                   <p
@@ -122,7 +123,7 @@ const ContactSection = () => {
                 className="font-sans text-[0.6rem] uppercase tracking-[0.2em]"
                 style={{ color: "var(--color-muted)" }}
               >
-                Nous suivre
+                {t.contact.followUs}
               </p>
               {socials.map(({ icon: Icon, href, label }) => (
                 <a
@@ -165,13 +166,13 @@ const ContactSection = () => {
                   className="font-serif text-3xl font-light italic"
                   style={{ color: "var(--color-fg)" }}
                 >
-                  Merci !
+                  {t.contact.successTitle}
                 </h3>
                 <p
                   className="font-sans text-sm"
                   style={{ color: "var(--color-muted)" }}
                 >
-                  Votre message a été envoyé. Nous vous répondrons très bientôt.
+                  {t.contact.successDesc}
                 </p>
               </motion.div>
             ) : (
@@ -187,7 +188,7 @@ const ContactSection = () => {
                       className="font-sans text-[0.6rem] uppercase tracking-[0.22em]"
                       style={{ color: "var(--color-muted)" }}
                     >
-                      Votre Nom
+                      {t.contact.nameLabel}
                     </label>
                     <input
                       id="contact-name"
@@ -195,7 +196,7 @@ const ContactSection = () => {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className="input-underline"
-                      placeholder="Sophie Martin"
+                      placeholder={t.contact.namePlaceholder}
                       required
                     />
                   </div>
@@ -205,7 +206,7 @@ const ContactSection = () => {
                       className="font-sans text-[0.6rem] uppercase tracking-[0.22em]"
                       style={{ color: "var(--color-muted)" }}
                     >
-                      E-mail
+                      {t.contact.emailLabel}
                     </label>
                     <input
                       id="contact-email"
@@ -213,7 +214,7 @@ const ContactSection = () => {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className="input-underline"
-                      placeholder="sophie@example.com"
+                      placeholder={t.contact.emailPlaceholder}
                       required
                     />
                   </div>
@@ -226,7 +227,7 @@ const ContactSection = () => {
                     className="font-sans text-[0.6rem] uppercase tracking-[0.22em]"
                     style={{ color: "var(--color-muted)" }}
                   >
-                    Message
+                    {t.contact.messageLabel}
                   </label>
                   <textarea
                     id="contact-message"
@@ -234,7 +235,7 @@ const ContactSection = () => {
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="input-underline resize-none"
                     style={{ height: "8rem" }}
-                    placeholder="Partagez votre demande ou expérience..."
+                    placeholder={t.contact.messagePlaceholder}
                     required
                   />
                 </div>
@@ -242,13 +243,13 @@ const ContactSection = () => {
                 {/* Submit */}
                 <div className="flex items-center gap-6 mt-2">
                   <button type="submit" className="btn-primary">
-                    Envoyer le message
+                    {t.contact.send}
                   </button>
                   <p
                     className="font-sans text-xs"
                     style={{ color: "var(--color-muted)" }}
                   >
-                    Réponse sous 24h
+                    {t.contact.responseTime}
                   </p>
                 </div>
               </form>
