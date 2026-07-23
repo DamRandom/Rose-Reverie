@@ -70,6 +70,7 @@ const Navbar = () => {
               src="/logo/logo1.png"
               alt="Rosé Reverie"
               fill
+              sizes="200px"
               className="object-contain object-left"
               priority
             />

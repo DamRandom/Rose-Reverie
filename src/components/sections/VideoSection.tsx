@@ -171,9 +171,12 @@ const VideoCard = ({ item, index }: VideoCardProps) => (
       <video
         src={videoSrcs[index]}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        controls
+        autoPlay
+        muted
+        loop
         playsInline
-        preload="metadata"
+        controls
+        preload="auto"
       />
       {/* Hover overlay glow */}
       <div

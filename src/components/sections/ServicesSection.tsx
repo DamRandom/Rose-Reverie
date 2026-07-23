@@ -83,6 +83,7 @@ const ServicesSection = () => {
               src={images[0]}
               alt={t.services.items[0].name}
               fill
+              sizes="(max-width: 768px) 100vw, 58vw"
               className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
             />
             <div
@@ -148,6 +149,7 @@ const ServicesSection = () => {
                   src={images[i + 1]}
                   alt={service.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 42vw"
                   className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                 />
                 <div

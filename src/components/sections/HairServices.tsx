@@ -80,6 +80,7 @@ const HairServices = () => {
                   src={service.image}
                   alt={service.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
               </div>

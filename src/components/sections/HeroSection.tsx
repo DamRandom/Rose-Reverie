@@ -137,8 +137,10 @@ const HeroSection = () => {
           src="/images/Pink&White/woman-2593366.jpg"
           alt="Rosé Reverie — Élégance & Beauté"
           fill
+          sizes="50vw"
           className="object-cover object-center"
           priority
+          loading="eager"
         />
 
         {/* Gradient masks */}
@@ -182,8 +184,10 @@ const HeroSection = () => {
           src="/images/Pink&White/woman-2593366.jpg"
           alt="Rosé Reverie"
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
+          loading="eager"
         />
         <div
           className="absolute inset-0"

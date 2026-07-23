@@ -41,6 +41,7 @@ const AboutUs = () => {
                 src="/images/Pink&White/5a199921-7783-4d04-890c-8ee34c032a99.jpg"
                 alt="Notre Salon"
                 fill
+                sizes="(max-width: 1024px) 75vw, 38vw"
                 className="object-cover hover:scale-105 transition-transform duration-700"
                 priority
               />
@@ -59,6 +60,7 @@ const AboutUs = () => {
                 src="/images/Pink&White/woman-2593366.jpg"
                 alt="Élégance"
                 fill
+                sizes="(max-width: 1024px) 55vw, 30vw"
                 className="object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-background/50"></div>

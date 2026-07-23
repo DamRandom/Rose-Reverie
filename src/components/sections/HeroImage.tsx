@@ -19,8 +19,10 @@ const HeroImage = () => {
           src="/images/Pink&White/woman-2593366.jpg"
           alt="Rosé Reverie - Luxurious Hair Salon"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
+          loading="eager"
         />
         {/* Dramatic vignette overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10"></div>

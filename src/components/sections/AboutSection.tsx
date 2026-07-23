@@ -48,6 +48,7 @@ const AboutSection = () => {
                   src="/images/Pink&White/5a199921-7783-4d04-890c-8ee34c032a99.jpg"
                   alt="Notre Salon — Rosé Reverie"
                   fill
+                  sizes="(max-width: 1024px) 70vw, 38vw"
                   className="object-cover hover:scale-105 transition-transform duration-[1400ms] ease-out"
                   priority
                 />
@@ -75,6 +76,7 @@ const AboutSection = () => {
                   src="/images/Pink&White/pink-hair-1450045.jpg"
                   alt="Détail — Rosé Reverie"
                   fill
+                  sizes="(max-width: 1024px) 55vw, 28vw"
                   className="object-cover hover:scale-105 transition-transform duration-[1400ms] ease-out"
                 />
                 <div
@@ -125,6 +127,7 @@ const AboutSection = () => {
                   src="/images/Pink&White/5a199921-7783-4d04-890c-8ee34c032a99.jpg"
                   alt="Notre Salon — Rosé Reverie"
                   fill
+                  sizes="70vw"
                   className="object-cover"
                   priority
                 />
@@ -154,6 +157,7 @@ const AboutSection = () => {
                   src="/images/Pink&White/pink-hair-1450045.jpg"
                   alt="Détail — Rosé Reverie"
                   fill
+                  sizes="55vw"
                   className="object-cover"
                 />
                 <div
