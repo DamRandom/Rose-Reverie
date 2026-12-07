@@ -20,14 +20,16 @@ const SectionLabel = ({ label, align = "left", className = "" }: SectionLabelPro
       transition={{ duration: 0.6 }}
       className={`flex items-center gap-4 ${isCenter ? "justify-center" : ""} ${className}`}
     >
-      <span className="block w-10 h-px bg-gradient-rose opacity-70" />
+      <span aria-hidden="true" className="block w-10 h-px bg-gradient-rose opacity-70" />
       <span
         className="text-[0.65rem] uppercase tracking-[0.28em] font-sans font-medium"
-        style={{ color: "var(--color-primary)" }}
+        style={{ color: "var(--color-primary-text)" }}
       >
         {label}
       </span>
-      {isCenter && <span className="block w-10 h-px bg-gradient-rose opacity-70" />}
+      {isCenter && (
+        <span aria-hidden="true" className="block w-10 h-px bg-gradient-rose opacity-70" />
+      )}
     </motion.div>
   );
 };

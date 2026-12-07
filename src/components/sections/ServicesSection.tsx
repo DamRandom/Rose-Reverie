@@ -5,29 +5,31 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
-
-const images = [
-  "/images/Pink&White/girl-2189247.jpg",
-  "/images/Pink&White/pink-hair-1450045.jpg",
-  "/images/Pink&White/woman-2593366.jpg",
-];
-const numerals = ["I", "II", "III"];
+import { useBooking } from "@/context/BookingContext";
+import { FEATURED_SERVICES } from "@/data/services";
 
 const ServicesSection = () => {
   const { t } = useLanguage();
+  const { startBookingWithService } = useBooking();
+
+  const [primaryService, ...secondaryServices] = FEATURED_SERVICES;
+  const primaryCopy = t.services.catalog[primaryService.id];
 
   return (
     <section id="services" className="relative py-32 lg:py-40 overflow-hidden">
       {/* Ambient glow */}
       <div
+        aria-hidden="true"
         className="absolute left-0 top-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse, rgba(166,101,101,0.05) 0%, transparent 70%)",
+          background:
+            "radial-gradient(ellipse, rgba(166,101,101,0.05) 0%, transparent 70%)",
         }}
       />
 
       {/* Big decorative number */}
       <div
+        aria-hidden="true"
         className="absolute right-0 top-1/2 -translate-y-1/2 font-serif select-none pointer-events-none leading-none"
         style={{
           fontSize: "clamp(150px, 25vw, 280px)",
@@ -49,7 +51,10 @@ const ServicesSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="font-serif font-light leading-[1.05]"
-              style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", color: "var(--color-fg)" }}
+              style={{
+                fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                color: "var(--color-fg)",
+              }}
             >
               {t.services.title1}
               <em className="text-gradient not-italic">{t.services.title2}</em>
@@ -71,125 +76,155 @@ const ServicesSection = () => {
         {/* Magazine Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
           {/* Large card — col 1–7 */}
-          <motion.div
+          <motion.button
+            type="button"
+            onClick={() => startBookingWithService(primaryService.id)}
+            aria-label={`${t.services.bookAriaPrefix}: ${primaryCopy.name}`}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="md:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer"
+            className="md:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer text-left w-full"
             style={{ height: "min(70vh, 580px)" }}
           >
             <Image
-              src={images[0]}
-              alt={t.services.items[0].name}
+              src={primaryService.image}
+              alt={primaryCopy.name}
               fill
               sizes="(max-width: 768px) 100vw, 58vw"
-              className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+              className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 group-focus-visible:scale-105"
             />
             <div
+              aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(24,37,38,0.95) 0%, rgba(24,37,38,0.3) 50%, transparent 100%)",
+                  "linear-gradient(to top, rgba(24,37,38,0.95) 0%, rgba(24,37,38,0.35) 55%, transparent 100%)",
               }}
             />
 
             {/* Numeral */}
             <div
+              aria-hidden="true"
               className="absolute top-8 right-8 font-serif text-6xl font-light leading-none select-none"
               style={{ color: "rgba(166,101,101,0.2)" }}
             >
-              {numerals[0]}
+              {primaryService.numeral}
             </div>
 
-            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 md:group-focus-visible:translate-y-0 transition-transform duration-500 ease-out">
               <p
                 className="font-sans text-[0.65rem] uppercase tracking-[0.25em] mb-3"
-                style={{ color: "var(--color-primary)" }}
+                style={{ color: "var(--color-primary-text)" }}
               >
-                {t.services.items[0].nameEn}
+                {primaryCopy.subtitle}
               </p>
               <h3
                 className="font-serif text-3xl md:text-4xl font-light mb-4"
                 style={{ color: "var(--color-fg)" }}
               >
-                {t.services.items[0].name}
+                {primaryCopy.name}
               </h3>
               <p
-                className="font-sans text-sm leading-loose max-w-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75"
+                className="font-sans text-sm leading-loose max-w-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-500 delay-75"
                 style={{ color: "var(--color-muted)" }}
               >
-                {t.services.items[0].desc}
+                {primaryCopy.desc}
               </p>
-              <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
+              <div className="mt-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-500 delay-150">
                 <span
                   className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em]"
-                  style={{ color: "var(--color-primary)" }}
+                  style={{ color: "var(--color-primary-text)" }}
                 >
-                  Réserver
-                  <span className="block w-6 h-px" style={{ background: "var(--color-primary)" }} />
+                  {t.services.btn}
+                  <span
+                    aria-hidden="true"
+                    className="block w-6 h-px"
+                    style={{ background: "currentColor" }}
+                  />
                 </span>
               </div>
             </div>
-          </motion.div>
+          </motion.button>
 
           {/* Small cards — col 8–12 */}
           <div className="md:col-span-5 flex flex-col gap-4 md:gap-5">
-            {t.services.items.slice(1).map((service, i) => (
-              <motion.div
-                key={service.nameEn}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: (i + 1) * 0.15 }}
-                className="group relative rounded-3xl overflow-hidden cursor-pointer flex-1"
-                style={{ minHeight: "260px" }}
-              >
-                <Image
-                  src={images[i + 1]}
-                  alt={service.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 42vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(24,37,38,0.92) 0%, rgba(24,37,38,0.2) 60%, transparent 100%)",
-                  }}
-                />
-
-                {/* Numeral */}
-                <div
-                  className="absolute top-5 right-5 font-serif text-4xl font-light leading-none select-none"
-                  style={{ color: "rgba(166,101,101,0.2)" }}
+            {secondaryServices.map((service, i) => {
+              const copy = t.services.catalog[service.id];
+              return (
+                <motion.button
+                  key={service.id}
+                  type="button"
+                  onClick={() => startBookingWithService(service.id)}
+                  aria-label={`${t.services.bookAriaPrefix}: ${copy.name}`}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: (i + 1) * 0.15 }}
+                  className="group relative rounded-3xl overflow-hidden cursor-pointer flex-1 text-left w-full"
+                  style={{ minHeight: "260px" }}
                 >
-                  {numerals[i + 1]}
-                </div>
+                  <Image
+                    src={service.image}
+                    alt={copy.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 42vw"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(24,37,38,0.92) 0%, rgba(24,37,38,0.3) 60%, transparent 100%)",
+                    }}
+                  />
 
-                <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                  <p
-                    className="font-sans text-[0.6rem] uppercase tracking-[0.22em] mb-2"
-                    style={{ color: "var(--color-primary)" }}
+                  {/* Numeral */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-5 right-5 font-serif text-4xl font-light leading-none select-none"
+                    style={{ color: "rgba(166,101,101,0.2)" }}
                   >
-                    {service.nameEn}
-                  </p>
-                  <h3
-                    className="font-serif text-xl font-light"
-                    style={{ color: "var(--color-fg)" }}
-                  >
-                    {service.name}
-                  </h3>
-                  <p
-                    className="font-sans text-xs leading-loose mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75"
-                    style={{ color: "var(--color-muted)" }}
-                  >
-                    {service.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                    {service.numeral}
+                  </div>
+
+                  <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-0 md:translate-y-3 md:group-hover:translate-y-0 md:group-focus-visible:translate-y-0 transition-transform duration-500 ease-out">
+                    <p
+                      className="font-sans text-[0.65rem] uppercase tracking-[0.22em] mb-2"
+                      style={{ color: "var(--color-primary-text)" }}
+                    >
+                      {copy.subtitle}
+                    </p>
+                    <h3
+                      className="font-serif text-xl font-light"
+                      style={{ color: "var(--color-fg)" }}
+                    >
+                      {copy.name}
+                    </h3>
+                    <p
+                      className="font-sans text-xs leading-loose mt-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-500 delay-75"
+                      style={{ color: "var(--color-muted)" }}
+                    >
+                      {copy.desc}
+                    </p>
+                    <div className="mt-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-500 delay-150">
+                      <span
+                        className="inline-flex items-center gap-3 font-sans text-[0.65rem] uppercase tracking-[0.2em]"
+                        style={{ color: "var(--color-primary-text)" }}
+                      >
+                        {t.services.btn}
+                        <span
+                          aria-hidden="true"
+                          className="block w-5 h-px"
+                          style={{ background: "currentColor" }}
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </div>

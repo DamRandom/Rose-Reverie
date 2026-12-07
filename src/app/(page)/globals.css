@@ -12,6 +12,7 @@
   --color-bg: #182526;
   --color-fg: #F0EBEB;
   --color-primary: #A66565;
+  --color-primary-text: #C98B8B;
   --color-primary-dark: #733848;
   --color-secondary: #40222D;
   --color-accent: #BFAAB2;
@@ -37,6 +38,30 @@ body {
   width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible keyboard focus indicators */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ─────────────────────────────────────────────
@@ -171,17 +196,22 @@ body {
   font-size: 0.875rem;
   font-family: var(--font-dm-sans), sans-serif;
   width: 100%;
-  outline: none;
   transition: border-color 0.3s ease;
 }
 
 .input-underline::placeholder {
   color: var(--color-muted);
-  opacity: 0.5;
+  opacity: 0.65;
 }
 
 .input-underline:focus {
   border-bottom-color: var(--color-primary);
+  outline: none;
+}
+
+.input-underline:focus-visible {
+  border-bottom-color: var(--color-accent);
+  box-shadow: 0 2px 0 0 var(--color-accent);
 }
 
 /* ─────────────────────────────────────────────
@@ -190,6 +220,7 @@ body {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
   padding: 0.875rem 2.5rem;
   background: linear-gradient(135deg, #A66565, #733848);
@@ -212,6 +243,7 @@ body {
 .btn-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
   padding: 0.875rem 2.5rem;
   border: 1px solid var(--color-border);

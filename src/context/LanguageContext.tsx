@@ -1,31 +1,86 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useCallback,
+  useSyncExternalStore,
+} from "react";
 import { dictionaries, Locale } from "@/locales/dictionaries";
+
+const STORAGE_KEY = "rose-lang";
+const VALID_LOCALES: readonly Locale[] = ["fr", "en", "es"];
+const DEFAULT_LOCALE: Locale = "fr";
 
 interface LanguageContextProps {
   locale: Locale;
   setLocale: (lang: Locale) => void;
-  t: typeof dictionaries.fr;
+  t: (typeof dictionaries)[Locale];
 }
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const [locale, setLocaleState] = useState<Locale>("fr");
+const listeners = new Set<() => void>();
+let memoryLocale: Locale | null = null;
 
-  // On mount, check local storage for preferred language
-  useEffect(() => {
-    const saved = localStorage.getItem("rose-lang") as Locale;
-    if (saved && ["fr", "en", "es"].includes(saved)) {
-      setLocaleState(saved);
+function readStoredLocale(): Locale {
+  if (memoryLocale) return memoryLocale;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
+    if (saved && VALID_LOCALES.includes(saved)) {
+      memoryLocale = saved;
+      return saved;
     }
-  }, []);
+  } catch {
+    // Ignore storage access errors (e.g. private browsing or restricted storage)
+  }
+  return DEFAULT_LOCALE;
+}
 
-  const setLocale = (lang: Locale) => {
-    setLocaleState(lang);
-    localStorage.setItem("rose-lang", lang);
+function writeStoredLocale(lang: Locale): void {
+  memoryLocale = lang;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) {
+      memoryLocale = null;
+      callback();
+    }
   };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getServerSnapshot(): Locale {
+  return DEFAULT_LOCALE;
+}
+
+export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
+  const locale = useSyncExternalStore(
+    subscribe,
+    readStoredLocale,
+    getServerSnapshot
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = useCallback((lang: Locale) => {
+    writeStoredLocale(lang);
+    listeners.forEach((listener) => listener());
+  }, []);
 
   const t = dictionaries[locale];
 

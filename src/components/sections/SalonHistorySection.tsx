@@ -10,8 +10,9 @@ const SalonHistorySection = () => {
 
   return (
     <section className="relative py-32 lg:py-40 overflow-hidden">
-      {/* Decorative number */}
+      {/* Decorative symbol */}
       <div
+        aria-hidden="true"
         className="absolute left-0 top-1/2 -translate-y-1/2 font-serif select-none pointer-events-none leading-none"
         style={{
           fontSize: "clamp(150px, 25vw, 280px)",
@@ -24,7 +25,6 @@ const SalonHistorySection = () => {
 
       <div className="container mx-auto px-8 lg:px-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-
           {/* Left: Title */}
           <div className="flex flex-col gap-8 lg:sticky lg:top-32">
             <SectionLabel label={t.history.label} />
@@ -35,13 +35,17 @@ const SalonHistorySection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="font-serif font-light leading-[1.05]"
-              style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", color: "var(--color-fg)" }}
+              style={{
+                fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                color: "var(--color-fg)",
+              }}
             >
               {t.history.title1}
               <em className="text-gradient not-italic">{t.history.title2}</em>
             </motion.h2>
 
             <motion.div
+              aria-hidden="true"
               initial={{ width: 0 }}
               whileInView={{ width: "3rem" }}
               viewport={{ once: true }}
@@ -72,7 +76,7 @@ const SalonHistorySection = () => {
             >
               <p
                 className="font-serif text-xl font-light italic leading-relaxed"
-                style={{ color: "rgba(240,235,235,0.75)" }}
+                style={{ color: "rgba(240,235,235,0.82)" }}
               >
                 &ldquo;{t.history.quote}&rdquo;
               </p>
@@ -93,9 +97,11 @@ const SalonHistorySection = () => {
                 { value: "∞", label: t.history.stats.passion },
               ].map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">
-                  <p className="font-serif text-2xl font-light text-gradient">{stat.value}</p>
+                  <p className="font-serif text-2xl font-light text-gradient">
+                    {stat.value}
+                  </p>
                   <p
-                    className="font-sans text-[0.6rem] uppercase tracking-[0.2em]"
+                    className="font-sans text-[0.65rem] uppercase tracking-[0.2em]"
                     style={{ color: "var(--color-muted)" }}
                   >
                     {stat.label}
@@ -109,13 +115,14 @@ const SalonHistorySection = () => {
           <div className="flex flex-col gap-0 relative">
             {/* Vertical line */}
             <div
+              aria-hidden="true"
               className="absolute left-[19px] top-3 bottom-3 w-px"
               style={{ background: "var(--color-border)" }}
             />
 
             {t.history.milestones.map((milestone, i) => (
               <motion.div
-                key={i}
+                key={milestone.title}
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -123,7 +130,7 @@ const SalonHistorySection = () => {
                 className="flex gap-8 pb-12 relative"
               >
                 {/* Dot */}
-                <div className="relative flex-shrink-0 mt-1">
+                <div aria-hidden="true" className="relative flex-shrink-0 mt-1">
                   <motion.div
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
@@ -145,8 +152,8 @@ const SalonHistorySection = () => {
                 {/* Content */}
                 <div className="flex flex-col gap-3 pb-2">
                   <p
-                    className="font-sans text-[0.6rem] uppercase tracking-[0.25em]"
-                    style={{ color: "var(--color-primary)" }}
+                    className="font-sans text-[0.65rem] uppercase tracking-[0.25em]"
+                    style={{ color: "var(--color-primary-text)" }}
                   >
                     {milestone.year}
                   </p>
