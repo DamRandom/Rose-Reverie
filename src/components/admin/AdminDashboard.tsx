@@ -389,7 +389,7 @@ export default function AdminDashboard() {
 
         {/* ── Navigation Tabs & Shared Filters ── */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {(
               [
                 { id: "calendar", label: "Calendar", icon: Calendar },
@@ -478,6 +478,17 @@ export default function AdminDashboard() {
           <section className="glass-panel rounded-3xl p-5 sm:p-7 flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2">
+                {/* Mobile/Tablet single-day navigation (< xl) */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate(addDaysToDate(selectedDate, -1))}
+                  aria-label="Previous day"
+                  className="xl:hidden min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center hover:border-primary"
+                  style={{ borderColor: "var(--color-border)" }}
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                {/* Desktop day/week navigation (xl+) */}
                 <button
                   type="button"
                   onClick={() =>
@@ -486,7 +497,7 @@ export default function AdminDashboard() {
                     )
                   }
                   aria-label="Previous date range"
-                  className="min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center hover:border-primary"
+                  className="hidden xl:flex min-w-[40px] min-h-[40px] rounded-full border items-center justify-center hover:border-primary"
                   style={{ borderColor: "var(--color-border)" }}
                 >
                   <ChevronLeft size={16} aria-hidden="true" />
@@ -501,18 +512,30 @@ export default function AdminDashboard() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setSelectedDate(addDaysToDate(selectedDate, 1))}
+                  aria-label="Next day"
+                  className="xl:hidden min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center hover:border-primary"
+                  style={{ borderColor: "var(--color-border)" }}
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
                   onClick={() =>
                     setSelectedDate(
                       addDaysToDate(selectedDate, calendarMode === "week" ? 7 : 1)
                     )
                   }
                   aria-label="Next date range"
-                  className="min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center hover:border-primary"
+                  className="hidden xl:flex min-w-[40px] min-h-[40px] rounded-full border items-center justify-center hover:border-primary"
                   style={{ borderColor: "var(--color-border)" }}
                 >
                   <ChevronRight size={16} aria-hidden="true" />
                 </button>
-                <span className="font-serif text-xl font-light ml-2">
+                <span className="xl:hidden font-serif text-lg sm:text-xl font-light ml-2">
+                  {selectedDate}
+                </span>
+                <span className="hidden xl:inline font-serif text-xl font-light ml-2">
                   {calendarMode === "week"
                     ? `${weekDates[0]} — ${weekDates[6]}`
                     : selectedDate}
