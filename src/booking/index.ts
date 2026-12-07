@@ -1,6 +1,9 @@
 export * from "./domain/models";
 export * from "./repositories/interfaces";
-export { BookingEngine } from "./engine/bookingEngine";
+export {
+  BookingEngine,
+  ALLOWED_STATUS_TRANSITIONS,
+} from "./engine/bookingEngine";
 export {
   calculateAvailableSlots,
   resolveEffectiveServiceSpec,
@@ -15,6 +18,7 @@ export {
   DEMO_STORAGE_VERSION,
   type KeyValueStorage,
 } from "./adapters/demo/storage";
+export { getSharedBookingRuntime } from "./runtime";
 
 import {
   DemoBookingAdapter,

@@ -181,6 +181,13 @@ export interface TimeSlot {
   occupiedUntil: IsoTimestamp;
 }
 
+export interface AggregatedTimeSlot extends TimeSlot {
+  availableProfessionalIds: string[];
+  recommendedProfessionalId: string;
+}
+
+export const ANY_PROFESSIONAL_ID = "ANY" as const;
+
 export interface AvailabilityQuery {
   professionalId: string;
   serviceId: string;
@@ -202,6 +209,7 @@ export interface BookingCustomerInput {
 }
 
 export interface CreateBookingRequest {
+  /** Specific professional ID or "ANY" to auto-assign an eligible available professional */
   professionalId: string;
   serviceId: string;
   date: LocalDateString;
@@ -209,6 +217,20 @@ export interface CreateBookingRequest {
   customer: BookingCustomerInput;
   source?: BookingSource;
   status?: "PENDING" | "CONFIRMED";
+  customerNotes?: string | null;
+  internalNotes?: string | null;
+  now?: Date;
+}
+
+export interface EditAppointmentRequest {
+  appointmentId: string;
+  professionalId?: string;
+  serviceId?: string;
+  customer?: {
+    fullName?: string;
+    phone?: string | null;
+    email?: string | null;
+  };
   customerNotes?: string | null;
   internalNotes?: string | null;
   now?: Date;

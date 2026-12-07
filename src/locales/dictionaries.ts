@@ -98,18 +98,52 @@ export interface Dictionary {
     step1: string;
     step2: string;
     step3: string;
+    step4: string;
+    step5: string;
     stepCounter: string;
     selectService: string;
+    selectProfessional: string;
+    anyProfessionalTitle: string;
+    anyProfessionalDesc: string;
     selectDate: string;
-    dateInputLabel: string;
     selectTime: string;
+    noSlotsForDate: string;
+    loadingSlots: string;
+    calendarPrevMonth: string;
+    calendarNextMonth: string;
+    timezoneLabel: string;
+    customerTitle: string;
     name: string;
     namePlaceholder: string;
-    email: string;
+    phone: string;
+    phonePlaceholder: string;
+    emailOptional: string;
     emailPlaceholder: string;
+    notesOptional: string;
+    notesPlaceholder: string;
+    validationNameRequired: string;
+    validationPhoneRequired: string;
+    summaryTitle: string;
+    editDetails: string;
+    conditionsTitle: string;
     confirm: string;
-    successTitle: string;
-    successDesc: string;
+    submitting: string;
+    confirmedHeading: string;
+    pendingHeading: string;
+    pendingExplanation: string;
+    confirmedExplanation: string;
+    noExternalMessageNotice: string;
+    referenceLabel: string;
+    statusLabel: string;
+    statusPending: string;
+    statusConfirmed: string;
+    professionalLabel: string;
+    durationLabel: string;
+    priceLabel: string;
+    customerLabel: string;
+    minutesUnit: string;
+    fromPrice: string;
+    returnToSite: string;
     demoNote: string;
     newBooking: string;
     back: string;
@@ -117,6 +151,7 @@ export interface Dictionary {
     serviceLabel: string;
     dateLabel: string;
     at: string;
+    weekdaysShort: readonly [string, string, string, string, string, string, string];
   };
   footer: {
     desc: string;
@@ -289,29 +324,64 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Réservation",
       title1: "Prenez ",
       title2: "rendez-vous",
-      desc: "Votre expérience chez Rosé Reverie commence ici. Réservez votre moment de détente.",
+      desc: "Votre expérience chez Rosé Reverie commence ici. Choisissez votre soin, votre styliste et votre créneau en quelques instants.",
       step1: "1. Service",
-      step2: "2. Date & Heure",
-      step3: "3. Vos Coordonnées",
+      step2: "2. Styliste",
+      step3: "3. Date & Heure",
+      step4: "4. Coordonnées",
+      step5: "5. Récapitulatif",
       stepCounter: "Étape",
       selectService: "Sélectionnez un service",
+      selectProfessional: "Choisissez votre styliste",
+      anyProfessionalTitle: "N'importe quelle experte disponible",
+      anyProfessionalDesc: "Nous attribuons automatiquement la première experte disponible pour votre créneau.",
       selectDate: "Choisissez une date",
-      dateInputLabel: "Date souhaitée",
-      selectTime: "Choisissez l'heure",
-      name: "Votre Nom",
+      selectTime: "Créneaux disponibles",
+      noSlotsForDate: "Aucun créneau disponible pour cette date. Essayez un autre jour.",
+      loadingSlots: "Calcul des disponibilités…",
+      calendarPrevMonth: "Mois précédent",
+      calendarNextMonth: "Mois suivant",
+      timezoneLabel: "Fuseau horaire",
+      customerTitle: "Vos coordonnées",
+      name: "Nom complet",
       namePlaceholder: "Sophie Martin",
-      email: "E-mail",
+      phone: "Téléphone",
+      phonePlaceholder: "+33 6 12 34 56 78",
+      emailOptional: "E-mail (optionnel)",
       emailPlaceholder: "sophie@exemple.com",
-      confirm: "Envoyer la demande",
-      successTitle: "Demande Enregistrée",
-      successDesc: "Votre sélection a bien été préparée. Dans cette version de démonstration, aucun rendez-vous réel n'est créé ni envoyé par e-mail.",
-      demoNote: "Aperçu interactif — la réservation en ligne sera connectée prochainement.",
-      newBooking: "Nouvelle demande",
+      notesOptional: "Notes particulières (optionnel)",
+      notesPlaceholder: "Type de cheveux, préférences ou demandes spéciales...",
+      validationNameRequired: "Veuillez saisir votre nom complet (minimum 2 caractères).",
+      validationPhoneRequired: "Veuillez saisir un numéro de téléphone valide.",
+      summaryTitle: "Vérifiez votre réservation",
+      editDetails: "Modifier",
+      conditionsTitle: "Conditions",
+      confirm: "Confirmer la demande",
+      submitting: "Enregistrement…",
+      confirmedHeading: "Rendez-vous Confirmé",
+      pendingHeading: "Demande Enregistrée (En attente)",
+      pendingExplanation: "Votre demande de rendez-vous est enregistrée avec le statut « En attente » de validation par le salon.",
+      confirmedExplanation: "Votre rendez-vous est enregistré et le créneau est immédiatement bloqué dans l'agenda.",
+      noExternalMessageNotice: "Mode démonstration local : aucun e-mail, SMS ou message WhatsApp n'a été envoyé.",
+      referenceLabel: "Référence",
+      statusLabel: "Statut",
+      statusPending: "En attente",
+      statusConfirmed: "Confirmé",
+      professionalLabel: "Styliste",
+      durationLabel: "Durée",
+      priceLabel: "Tarif",
+      customerLabel: "Client",
+      minutesUnit: "min",
+      fromPrice: "À partir de",
+      returnToSite: "Retour à l'accueil",
+      demoNote: "Démonstration interactive locale — les réservations sont enregistrées dans votre navigateur.",
+      newBooking: "Nouvelle réservation",
       back: "Retour",
       next: "Suivant",
-      serviceLabel: "Service :",
-      dateLabel: "Date :",
+      serviceLabel: "Service",
+      dateLabel: "Date",
       at: "à",
+      weekdaysShort: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
     },
     footer: {
       desc: "L'élégance dans chaque détail. Un sanctuaire de beauté où l'art et le luxe se rencontrent pour vous sublimer.",
@@ -482,29 +552,64 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Booking",
       title1: "Book an ",
       title2: "appointment",
-      desc: "Your experience at Rosé Reverie starts here. Book your moment of relaxation.",
+      desc: "Your experience at Rosé Reverie starts here. Choose your service, specialist, and preferred time.",
       step1: "1. Service",
-      step2: "2. Date & Time",
-      step3: "3. Your Details",
+      step2: "2. Specialist",
+      step3: "3. Date & Time",
+      step4: "4. Your Details",
+      step5: "5. Summary",
       stepCounter: "Step",
       selectService: "Select a service",
+      selectProfessional: "Choose your specialist",
+      anyProfessionalTitle: "Any available specialist",
+      anyProfessionalDesc: "We automatically assign the first available specialist for your chosen time slot.",
       selectDate: "Choose a date",
-      dateInputLabel: "Preferred date",
-      selectTime: "Choose time",
-      name: "Your Name",
+      selectTime: "Available time slots",
+      noSlotsForDate: "No slots available on this date. Please select another day.",
+      loadingSlots: "Checking availability…",
+      calendarPrevMonth: "Previous month",
+      calendarNextMonth: "Next month",
+      timezoneLabel: "Timezone",
+      customerTitle: "Your details",
+      name: "Full Name",
       namePlaceholder: "Sophie Martin",
-      email: "Email",
+      phone: "Phone Number",
+      phonePlaceholder: "+33 6 12 34 56 78",
+      emailOptional: "Email (optional)",
       emailPlaceholder: "sophie@example.com",
-      confirm: "Submit request",
-      successTitle: "Request Recorded",
-      successDesc: "Your selection has been prepared. In this demonstration preview, no live appointment is created or emailed.",
-      demoNote: "Interactive preview — live online booking will be connected in a future phase.",
-      newBooking: "New request",
+      notesOptional: "Additional notes (optional)",
+      notesPlaceholder: "Hair type, preferences, or special requests...",
+      validationNameRequired: "Please enter your full name (at least 2 characters).",
+      validationPhoneRequired: "Please enter a valid phone number.",
+      summaryTitle: "Review your booking",
+      editDetails: "Edit",
+      conditionsTitle: "Booking Conditions",
+      confirm: "Confirm booking",
+      submitting: "Saving…",
+      confirmedHeading: "Appointment Confirmed",
+      pendingHeading: "Booking Request Recorded (Pending)",
+      pendingExplanation: "Your appointment has been saved with status \"Pending\" salon confirmation.",
+      confirmedExplanation: "Your appointment is recorded and the time slot is now reserved on the calendar.",
+      noExternalMessageNotice: "Local demo mode: no email, SMS, or WhatsApp message was sent.",
+      referenceLabel: "Reference",
+      statusLabel: "Status",
+      statusPending: "Pending",
+      statusConfirmed: "Confirmed",
+      professionalLabel: "Specialist",
+      durationLabel: "Duration",
+      priceLabel: "Price",
+      customerLabel: "Client",
+      minutesUnit: "min",
+      fromPrice: "From",
+      returnToSite: "Return to website",
+      demoNote: "Interactive local demo — bookings persist in your browser without external services.",
+      newBooking: "New booking",
       back: "Back",
       next: "Next",
-      serviceLabel: "Service:",
-      dateLabel: "Date:",
+      serviceLabel: "Service",
+      dateLabel: "Date",
       at: "at",
+      weekdaysShort: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
     },
     footer: {
       desc: "Elegance in every detail. A beauty sanctuary where art and luxury meet to sublimate you.",
@@ -675,29 +780,64 @@ export const dictionaries: Record<Locale, Dictionary> = {
       label: "Reservas",
       title1: "Reserva tu ",
       title2: "cita",
-      desc: "Tu experiencia en Rosé Reverie comienza aquí. Reserva tu momento de relajación.",
+      desc: "Tu experiencia en Rosé Reverie comienza aquí. Elige tu servicio, especialista y horario ideal.",
       step1: "1. Servicio",
-      step2: "2. Fecha y Hora",
-      step3: "3. Tus Datos",
+      step2: "2. Especialista",
+      step3: "3. Fecha y Hora",
+      step4: "4. Tus Datos",
+      step5: "5. Resumen",
       stepCounter: "Paso",
       selectService: "Selecciona un servicio",
+      selectProfessional: "Elige tu especialista",
+      anyProfessionalTitle: "Cualquier especialista disponible",
+      anyProfessionalDesc: "Asignamos automáticamente a la primera especialista disponible para tu horario.",
       selectDate: "Elige una fecha",
-      dateInputLabel: "Fecha deseada",
-      selectTime: "Elige la hora",
-      name: "Tu Nombre",
+      selectTime: "Horarios disponibles",
+      noSlotsForDate: "No hay horarios disponibles en esta fecha. Prueba con otro día.",
+      loadingSlots: "Calculando disponibilidad…",
+      calendarPrevMonth: "Mes anterior",
+      calendarNextMonth: "Mes siguiente",
+      timezoneLabel: "Zona horaria",
+      customerTitle: "Tus datos",
+      name: "Nombre completo",
       namePlaceholder: "Sophie Martin",
-      email: "Correo",
+      phone: "Teléfono",
+      phonePlaceholder: "+33 6 12 34 56 78",
+      emailOptional: "Correo (opcional)",
       emailPlaceholder: "sophie@ejemplo.com",
-      confirm: "Enviar solicitud",
-      successTitle: "Solicitud Registrada",
-      successDesc: "Tu selección ha sido preparada. En esta versión de demostración, no se crea ni envía ninguna cita real por correo.",
-      demoNote: "Vista previa interactiva — la reserva en línea se conectará próximamente.",
-      newBooking: "Nueva solicitud",
+      notesOptional: "Notas adicionales (opcional)",
+      notesPlaceholder: "Tipo de cabello, preferencias o solicitudes especiales...",
+      validationNameRequired: "Por favor ingresa tu nombre completo (mínimo 2 caracteres).",
+      validationPhoneRequired: "Por favor ingresa un número de teléfono válido.",
+      summaryTitle: "Revisa tu reserva",
+      editDetails: "Editar",
+      conditionsTitle: "Condiciones",
+      confirm: "Confirmar reserva",
+      submitting: "Guardando…",
+      confirmedHeading: "Cita Confirmada",
+      pendingHeading: "Solicitud Registrada (Pendiente)",
+      pendingExplanation: "Tu solicitud se registró con estado «Pendiente» de confirmación por el salón.",
+      confirmedExplanation: "Tu cita quedó registrada y el horario fue reservado en la agenda.",
+      noExternalMessageNotice: "Modo demostración local: no se envió ningún correo, SMS ni mensaje de WhatsApp.",
+      referenceLabel: "Referencia",
+      statusLabel: "Estado",
+      statusPending: "Pendiente",
+      statusConfirmed: "Confirmada",
+      professionalLabel: "Especialista",
+      durationLabel: "Duración",
+      priceLabel: "Precio",
+      customerLabel: "Cliente",
+      minutesUnit: "min",
+      fromPrice: "Desde",
+      returnToSite: "Volver al sitio",
+      demoNote: "Demostración interactiva local — las reservas se guardan en tu navegador.",
+      newBooking: "Nueva reserva",
       back: "Atrás",
       next: "Siguiente",
-      serviceLabel: "Servicio:",
-      dateLabel: "Fecha:",
+      serviceLabel: "Servicio",
+      dateLabel: "Fecha",
       at: "a las",
+      weekdaysShort: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"],
     },
     footer: {
       desc: "Elegancia en cada detalle. Un santuario de belleza donde el arte y el lujo se unen para resaltarte.",

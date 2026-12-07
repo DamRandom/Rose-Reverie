@@ -326,6 +326,14 @@ export class DemoBookingAdapter implements BookingDataAdapter {
   }
 
   /**
+   * Reloads persisted delta from storage (e.g., when another tab modifies localStorage).
+   * DEMO_ONLY.
+   */
+  reloadFromStorage(): void {
+    this.delta = loadPersistedDelta(this.storage, this.storageKey);
+  }
+
+  /**
    * Controlled demo reset: clears all user-created records and overrides from
    * localStorage and restores the clean initial seed snapshot.
    * Intended for administrative/demo controls, not customer booking flows.

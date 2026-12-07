@@ -1,6 +1,8 @@
 import {
   ACTIVE_OCCUPYING_STATUSES,
+  ANY_PROFESSIONAL_ID,
   BookingError,
+  type AggregatedTimeSlot,
   type Appointment,
   type AppointmentFilter,
   type AppointmentStatus,
@@ -8,6 +10,8 @@ import {
   type BookingSource,
   type CreateBookingRequest,
   type Customer,
+  type EditAppointmentRequest,
+  type LocalDateString,
   type PaymentSummary,
   type Professional,
   type ProfessionalService,
@@ -22,13 +26,30 @@ import {
   resolveEffectiveServiceSpec,
 } from "./availability";
 import {
+  formatMinutesToTime,
   isValidDateString,
   isValidTimeString,
+  localDateTimeToIso,
   normalizeEmail,
   normalizePhone,
   parseTimeToMinutes,
   rangesOverlap,
 } from "./timeUtils";
+
+/**
+ * Valid status transition table (READY_FOR_INTEGRATION).
+ * Terminal states (COMPLETED, CANCELLED, NO_SHOW) cannot be reopened as active bookings.
+ */
+export const ALLOWED_STATUS_TRANSITIONS: Record<
+  AppointmentStatus,
+  readonly AppointmentStatus[]
+> = {
+  PENDING: ["CONFIRMED", "CANCELLED", "NO_SHOW"],
+  CONFIRMED: ["COMPLETED", "CANCELLED", "NO_SHOW"],
+  COMPLETED: [],
+  CANCELLED: [],
+  NO_SHOW: [],
+};
 
 function generateId(prefix: string): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -46,20 +67,17 @@ function generateReferenceCode(): string {
 }
 
 /**
- * Storage-independent salon booking engine.
+ * Storage-independent salon booking engine (READY_FOR_INTEGRATION).
  *
- * Concurrency note:
+ * Concurrency note (DEMO_ONLY):
  * Uses an in-process per-professional async mutex queue so simultaneous booking
- * or rescheduling calls within the running application serialize atomically and
- * never double-book the same professional while allowing parallel bookings
- * across different professionals.
- *
- * Production databases (e.g. PostgreSQL/Supabase) should additionally enforce
- * concurrency via database transactions and exclusion constraints inside their
- * corresponding BookingDataAdapter implementation.
+ * or rescheduling calls within the running application serialize atomically.
+ * Production database adapters (FUTURE_INTEGRATION) must additionally enforce
+ * concurrency via database transactions and exclusion constraints.
  */
 export class BookingEngine {
   private readonly adapter: BookingDataAdapter;
+  // DEMO_ONLY: in-memory lock coordinates concurrency within a single runtime only
   private readonly professionalLocks = new Map<string, Promise<void>>();
 
   constructor(adapter: BookingDataAdapter) {
@@ -74,8 +92,6 @@ export class BookingEngine {
     professionalIds: string[],
     task: () => Promise<T>
   ): Promise<T> {
-    // Acquire locks in deterministic sorted order to avoid deadlocks when
-    // rescheduling across two professionals.
     const uniqueSorted = [...new Set(professionalIds)].sort();
     const releases: Array<() => void> = [];
 
@@ -128,6 +144,26 @@ export class BookingEngine {
     });
   }
 
+  async listEligibleProfessionalsForService(
+    serviceId: string
+  ): Promise<Array<{ professional: Professional; capability: ProfessionalService }>> {
+    const [professionals, capabilities] = await Promise.all([
+      this.adapter.professionals.list({ activeOnly: true }),
+      this.adapter.services.listProfessionalServices({
+        serviceId,
+        activeOnly: true,
+      }),
+    ]);
+
+    const capByPro = new Map(capabilities.map((c) => [c.professionalId, c]));
+    return professionals
+      .filter((p) => capByPro.has(p.id))
+      .map((professional) => ({
+        professional,
+        capability: capByPro.get(professional.id)!,
+      }));
+  }
+
   async listAppointments(filter?: AppointmentFilter): Promise<Appointment[]> {
     return this.adapter.appointments.list(filter);
   }
@@ -142,6 +178,16 @@ export class BookingEngine {
         "INVALID_INPUT",
         `Invalid date "${query.date}". Expected YYYY-MM-DD.`
       );
+    }
+
+    if (query.professionalId === ANY_PROFESSIONAL_ID) {
+      return this.getAggregatedAvailableSlots({
+        serviceId: query.serviceId,
+        date: query.date,
+        enforceAdvanceWindow: query.enforceAdvanceWindow,
+        ignoreAppointmentId: query.ignoreAppointmentId,
+        now: query.now,
+      });
     }
 
     const [settings, professional, service, capability] = await Promise.all([
@@ -193,6 +239,53 @@ export class BookingEngine {
     });
   }
 
+  /**
+   * Calculates combined availability across all active professionals capable of
+   * performing `serviceId` (used when the customer chooses "Any available professional").
+   */
+  async getAggregatedAvailableSlots(query: {
+    serviceId: string;
+    date: LocalDateString;
+    enforceAdvanceWindow?: boolean;
+    ignoreAppointmentId?: string;
+    now?: Date;
+  }): Promise<AggregatedTimeSlot[]> {
+    const eligible = await this.listEligibleProfessionalsForService(
+      query.serviceId
+    );
+    if (eligible.length === 0) return [];
+
+    const slotMap = new Map<string, AggregatedTimeSlot>();
+
+    for (const { professional } of eligible) {
+      const proSlots = await this.getAvailableSlots({
+        professionalId: professional.id,
+        serviceId: query.serviceId,
+        date: query.date,
+        enforceAdvanceWindow: query.enforceAdvanceWindow,
+        ignoreAppointmentId: query.ignoreAppointmentId,
+        now: query.now,
+      });
+
+      for (const slot of proSlots) {
+        const existing = slotMap.get(slot.startTime);
+        if (!existing) {
+          slotMap.set(slot.startTime, {
+            ...slot,
+            availableProfessionalIds: [professional.id],
+            recommendedProfessionalId: professional.id,
+          });
+        } else {
+          existing.availableProfessionalIds.push(professional.id);
+        }
+      }
+    }
+
+    return [...slotMap.values()].sort((a, b) =>
+      a.startTime.localeCompare(b.startTime)
+    );
+  }
+
   async createBooking(request: CreateBookingRequest): Promise<Appointment> {
     if (!isValidDateString(request.date)) {
       throw new BookingError(
@@ -227,13 +320,49 @@ export class BookingEngine {
     const source: BookingSource = request.source ?? "WEBSITE";
     const isWebsite = source === "WEBSITE";
 
-    return this.withProfessionalLocks([request.professionalId], async () => {
+    // Determine lock scope: single professional, or all eligible professionals when "ANY"
+    let lockIds: string[];
+    if (request.professionalId === ANY_PROFESSIONAL_ID) {
+      const eligible = await this.listEligibleProfessionalsForService(
+        request.serviceId
+      );
+      if (eligible.length === 0) {
+        throw new BookingError(
+          "INVALID_PROFESSIONAL_SERVICE",
+          "No active professionals can perform the requested service."
+        );
+      }
+      lockIds = eligible.map((e) => e.professional.id);
+    } else {
+      lockIds = [request.professionalId];
+    }
+
+    return this.withProfessionalLocks(lockIds, async () => {
+      let resolvedProfessionalId = request.professionalId;
+
+      if (request.professionalId === ANY_PROFESSIONAL_ID) {
+        const aggregated = await this.getAggregatedAvailableSlots({
+          serviceId: request.serviceId,
+          date: request.date,
+          enforceAdvanceWindow: isWebsite,
+          now: request.now,
+        });
+        const match = aggregated.find((s) => s.startTime === request.startTime);
+        if (!match) {
+          throw new BookingError(
+            "SLOT_UNAVAILABLE",
+            `No professional is available for ${request.date} ${request.startTime}.`
+          );
+        }
+        resolvedProfessionalId = match.recommendedProfessionalId;
+      }
+
       const [settings, professional, service, capability] = await Promise.all([
         this.adapter.salonSettings.getSettings(),
-        this.adapter.professionals.getById(request.professionalId),
+        this.adapter.professionals.getById(resolvedProfessionalId),
         this.adapter.services.getById(request.serviceId),
         this.adapter.services.getProfessionalService(
-          request.professionalId,
+          resolvedProfessionalId,
           request.serviceId
         ),
       ]);
@@ -264,7 +393,7 @@ export class BookingEngine {
       );
 
       const slots = await this.getAvailableSlots({
-        professionalId: request.professionalId,
+        professionalId: resolvedProfessionalId,
         serviceId: request.serviceId,
         date: request.date,
         enforceAdvanceWindow: isWebsite,
@@ -281,7 +410,7 @@ export class BookingEngine {
 
       // Secondary overlap guard inside the lock
       const existing = await this.adapter.appointments.list({
-        professionalId: request.professionalId,
+        professionalId: resolvedProfessionalId,
         date: request.date,
       });
       const candidateStart = parseTimeToMinutes(matchedSlot.startTime);
@@ -303,7 +432,6 @@ export class BookingEngine {
         );
       }
 
-      // Resolve or create customer safely (never overwrite existing CRM fields on website bookings)
       const customer = await this.resolveOrCreateCustomer({
         fullName,
         email: normalizedEmail,
@@ -332,7 +460,7 @@ export class BookingEngine {
         id: generateId("appt"),
         referenceCode: generateReferenceCode(),
         customerId: customer.id,
-        professionalId: request.professionalId,
+        professionalId: resolvedProfessionalId,
         serviceId: request.serviceId,
         date: matchedSlot.date,
         startTime: matchedSlot.startTime,
@@ -356,8 +484,169 @@ export class BookingEngine {
         updatedAt: nowIso,
       };
 
+      // FUTURE_INTEGRATION: Trigger email/SMS/WhatsApp notification hook here
       return this.adapter.appointments.create(appointment);
     });
+  }
+
+  /**
+   * Administrative appointment editing (READY_FOR_INTEGRATION).
+   * Validates service/professional compatibility and recalculates duration/price
+   * and slot conflict checks if service or professional changes.
+   */
+  async editAppointment(request: EditAppointmentRequest): Promise<Appointment> {
+    const existing = await this.adapter.appointments.getById(
+      request.appointmentId
+    );
+    if (!existing) {
+      throw new BookingError(
+        "APPOINTMENT_NOT_FOUND",
+        `Appointment "${request.appointmentId}" was not found.`
+      );
+    }
+
+    const targetProfessionalId =
+      request.professionalId ?? existing.professionalId;
+    const targetServiceId = request.serviceId ?? existing.serviceId;
+    const scheduleImpacted =
+      targetProfessionalId !== existing.professionalId ||
+      targetServiceId !== existing.serviceId;
+
+    return this.withProfessionalLocks(
+      [existing.professionalId, targetProfessionalId],
+      async () => {
+        if (request.customer) {
+          const customer = await this.adapter.customers.getById(
+            existing.customerId
+          );
+          if (customer) {
+            const nextName =
+              request.customer.fullName !== undefined
+                ? request.customer.fullName.trim()
+                : customer.fullName;
+            const nextPhone =
+              request.customer.phone !== undefined
+                ? normalizePhone(request.customer.phone)
+                : customer.phone;
+            const nextEmail =
+              request.customer.email !== undefined
+                ? normalizeEmail(request.customer.email)
+                : customer.email;
+
+            if (nextName.length < 2) {
+              throw new BookingError(
+                "INVALID_INPUT",
+                "Customer full name must be at least 2 characters."
+              );
+            }
+            if (!nextPhone && !nextEmail) {
+              throw new BookingError(
+                "INVALID_INPUT",
+                "Customer must keep at least a phone number or email."
+              );
+            }
+
+            await this.adapter.customers.update(customer.id, {
+              fullName: nextName,
+              phone: nextPhone,
+              email: nextEmail,
+            });
+          }
+        }
+
+        const nowIso = (request.now ?? new Date()).toISOString();
+        const patch: Partial<Omit<Appointment, "id" | "createdAt">> = {
+          updatedAt: nowIso,
+        };
+
+        if (request.customerNotes !== undefined) {
+          patch.customerNotes = request.customerNotes?.trim() || null;
+        }
+        if (request.internalNotes !== undefined) {
+          patch.internalNotes = request.internalNotes?.trim() || null;
+        }
+
+        if (scheduleImpacted) {
+          const [settings, service, capability] = await Promise.all([
+            this.adapter.salonSettings.getSettings(),
+            this.adapter.services.getById(targetServiceId),
+            this.adapter.services.getProfessionalService(
+              targetProfessionalId,
+              targetServiceId
+            ),
+          ]);
+
+          if (!service || !service.isActive) {
+            throw new BookingError(
+              "SERVICE_NOT_FOUND",
+              "Target service does not exist or is inactive."
+            );
+          }
+          if (!capability || !capability.isActive) {
+            throw new BookingError(
+              "INVALID_PROFESSIONAL_SERVICE",
+              "Target professional cannot perform the selected service."
+            );
+          }
+
+          const spec = resolveEffectiveServiceSpec(
+            service,
+            capability,
+            settings
+          );
+
+          if (ACTIVE_OCCUPYING_STATUSES.includes(existing.status)) {
+            const slots = await this.getAvailableSlots({
+              professionalId: targetProfessionalId,
+              serviceId: targetServiceId,
+              date: existing.date,
+              enforceAdvanceWindow: false,
+              ignoreAppointmentId: existing.id,
+              now: request.now,
+            });
+
+            const validSlot = slots.find(
+              (s) => s.startTime === existing.startTime
+            );
+            if (!validSlot) {
+              throw new BookingError(
+                "SLOT_UNAVAILABLE",
+                "The new professional or service duration conflicts with availability."
+              );
+            }
+
+            patch.endTime = validSlot.endTime;
+            patch.occupiedUntilTime = validSlot.occupiedUntilTime;
+            patch.endsAt = validSlot.endsAt;
+            patch.occupiedUntil = validSlot.occupiedUntil;
+          } else {
+            const startMin = parseTimeToMinutes(existing.startTime);
+            const endTime = formatMinutesToTime(startMin + spec.durationMinutes);
+            const occTime = formatMinutesToTime(startMin + spec.totalMinutes);
+            patch.endTime = endTime;
+            patch.occupiedUntilTime = occTime;
+            patch.endsAt = localDateTimeToIso(
+              existing.date,
+              endTime,
+              settings.timezone
+            );
+            patch.occupiedUntil = localDateTimeToIso(
+              existing.date,
+              occTime,
+              settings.timezone
+            );
+          }
+
+          patch.professionalId = targetProfessionalId;
+          patch.serviceId = targetServiceId;
+          patch.servicePriceSnapshot = spec.price;
+          patch.durationMinutesSnapshot = spec.durationMinutes;
+          patch.bufferMinutesSnapshot = spec.bufferMinutes;
+        }
+
+        return this.adapter.appointments.update(existing.id, patch);
+      }
+    );
   }
 
   async cancelAppointment(
@@ -373,10 +662,10 @@ export class BookingEngine {
       );
     }
 
-    if (existing.status === "COMPLETED") {
+    if (!ALLOWED_STATUS_TRANSITIONS[existing.status].includes("CANCELLED")) {
       throw new BookingError(
         "INVALID_STATUS_TRANSITION",
-        "Completed appointments cannot be cancelled."
+        `Cannot cancel an appointment with status "${existing.status}".`
       );
     }
 
@@ -432,16 +721,29 @@ export class BookingEngine {
     return this.withProfessionalLocks(
       [existing.professionalId, targetProfessionalId],
       async () => {
-        const capability = await this.adapter.services.getProfessionalService(
-          targetProfessionalId,
-          existing.serviceId
-        );
+        const [settings, service, capability] = await Promise.all([
+          this.adapter.salonSettings.getSettings(),
+          this.adapter.services.getById(existing.serviceId),
+          this.adapter.services.getProfessionalService(
+            targetProfessionalId,
+            existing.serviceId
+          ),
+        ]);
+
+        if (!service || !service.isActive) {
+          throw new BookingError(
+            "SERVICE_NOT_FOUND",
+            "Appointment service is no longer active."
+          );
+        }
         if (!capability || !capability.isActive) {
           throw new BookingError(
             "INVALID_PROFESSIONAL_SERVICE",
             "Target professional does not offer this appointment's service."
           );
         }
+
+        const spec = resolveEffectiveServiceSpec(service, capability, settings);
 
         const slots = await this.getAvailableSlots({
           professionalId: targetProfessionalId,
@@ -472,6 +774,9 @@ export class BookingEngine {
           startsAt: matchedSlot.startsAt,
           endsAt: matchedSlot.endsAt,
           occupiedUntil: matchedSlot.occupiedUntil,
+          servicePriceSnapshot: spec.price,
+          durationMinutesSnapshot: spec.durationMinutes,
+          bufferMinutesSnapshot: spec.bufferMinutes,
           updatedAt: nowIso,
         });
       }
@@ -488,6 +793,17 @@ export class BookingEngine {
       throw new BookingError(
         "APPOINTMENT_NOT_FOUND",
         `Appointment "${appointmentId}" was not found.`
+      );
+    }
+
+    if (existing.status === status) {
+      return existing;
+    }
+
+    if (!ALLOWED_STATUS_TRANSITIONS[existing.status].includes(status)) {
+      throw new BookingError(
+        "INVALID_STATUS_TRANSITION",
+        `Transition from "${existing.status}" to "${status}" is not permitted.`
       );
     }
 
@@ -527,8 +843,6 @@ export class BookingEngine {
       });
     }
 
-    // For unauthenticated website guests, never overwrite existing CRM fields;
-    // only backfill missing (null) contact details safely.
     const patch: Partial<Omit<Customer, "id" | "createdAt" | "updatedAt">> = {};
     if (input.allowOverwriteExisting) {
       patch.fullName = input.fullName;

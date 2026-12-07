@@ -1,0 +1,27 @@
+# Rosé Reverie — Integration Readiness & Classification Matrix
+
+Every component of the booking and administrative system is explicitly classified below so production handoff boundaries are unambiguous:
+
+- **`DEMO_ONLY`** — Temporary local implementation that must be replaced before production deployment.
+- **`READY_FOR_INTEGRATION`** — Production-ready domain logic, validation, or repository interface prepared to connect to a real backend through an adapter.
+- **`FUTURE_INTEGRATION`** — Capability not implemented in this demo phase, with a documented integration point.
+
+| Feature | Current Implementation | Classification | What Must Change for Production | Relevant File or Interface |
+|---|---|---|---|---|
+| **Domain Models & Error Types** | Database-agnostic TypeScript models (`Appointment`, `Customer`, `Service`, `Professional`, `SalonSettings`, `BookingError`) | `READY_FOR_INTEGRATION` | Keep as-is; map database rows to these domain models inside a production adapter | `src/booking/domain/models.ts` |
+| **Repository Contracts** | Async `BookingDataAdapter` + 6 domain repository interfaces | `READY_FOR_INTEGRATION` | Implement `BookingDataAdapter` for PostgreSQL, Supabase, Prisma, or REST | `src/booking/repositories/interfaces.ts` |
+| **Availability Engine** | Timezone-aware slot generator (split shifts, durations, buffers, schedule exceptions, active bookings, `"ANY"` specialist aggregation) | `READY_FOR_INTEGRATION` | Execute server-side inside Route Handlers / Server Actions backed by DB queries | `src/booking/engine/availability.ts`, `src/booking/engine/bookingEngine.ts` |
+| **Booking Validation & Status Transitions** | Service/professional compatibility, required contact checks, terminal state guards (`COMPLETED`/`CANCELLED`/`NO_SHOW`), edit/reschedule conflict checks | `READY_FOR_INTEGRATION` | Mirror constraints in PostgreSQL (`CHECK`, composite FK, triggers) | `src/booking/engine/bookingEngine.ts` (`ALLOWED_STATUS_TRANSITIONS`) |
+| **Public 6-Step Booking UI** | Interactive service → specialist → calendar/slots → customer → summary → confirmation wizard (FR/EN/ES) | `READY_FOR_INTEGRATION` | Point data calls from `getSharedBookingRuntime()` to server API endpoints | `src/components/sections/BookingSection.tsx`, `src/components/booking/BookingCalendar.tsx` |
+| **Admin Operational Dashboard** | `/admin` overview KPIs, Day/Week calendar, searchable list, manual booking, edit, reschedule, cancel, status updates, catalog reference | `READY_FOR_INTEGRATION` | Replace `getSharedBookingRuntime()` calls with authenticated admin API endpoints | `src/components/admin/AdminDashboard.tsx`, `ManualBookingModal.tsx`, `AppointmentDetailModal.tsx` |
+| **Local Storage Persistence** | Versioned `localStorage` delta (`rose-reverie:booking-demo:v1`) merged over fictional seed snapshot | `DEMO_ONLY` | Replace `DemoBookingAdapter` with a persistent server database adapter | `src/booking/adapters/demo/demoAdapter.ts`, `src/booking/adapters/demo/storage.ts` |
+| **Shared Client Runtime Singleton** | In-browser singleton + `window.storage` cross-tab sync | `DEMO_ONLY` | Replace with server-side API routes / React Query / Server Actions | `src/booking/runtime.ts` |
+| **In-Memory Concurrency Mutex** | Per-professional async promise queue inside `BookingEngine` | `DEMO_ONLY` | Enforce multi-user concurrency in PostgreSQL using transactions + GiST exclusion constraint | `src/booking/engine/bookingEngine.ts` (`withProfessionalLocks`) |
+| **Admin Access Gate** | Honest `sessionStorage` demo gate (`AdminDemoGate`) with zero credentials | `DEMO_ONLY` | Replace with server-verified authentication + RBAC (`OWNER` / `MANAGER` / `STAFF`) | `src/components/admin/AdminDemoGate.tsx` |
+| **Demo Reset Action** | `DemoBookingAdapter.resetDemoData()` clearing local delta | `DEMO_ONLY` | Remove or restrict strictly to non-production staging environments | `src/booking/adapters/demo/demoAdapter.ts` |
+| **Database Adapter (PostgreSQL / Supabase)** | Not connected | `FUTURE_INTEGRATION` | Implement `BookingDataAdapter` against managed PostgreSQL/Supabase with RLS | `src/booking/repositories/interfaces.ts` |
+| **Production Authentication & Authorization** | Not implemented | `FUTURE_INTEGRATION` | Protect `/admin` routes and admin API endpoints with real auth middleware & session cookies | `src/app/admin/layout.tsx`, `src/components/admin/AdminDemoGate.tsx` |
+| **Transactional Email / SMS Notifications** | Not implemented (UI explicitly states no messages are sent) | `FUTURE_INTEGRATION` | Trigger confirmation, reminder, and cancellation notifications (e.g., Resend / Twilio) after `BookingEngine.createBooking` / `cancelAppointment` | `src/booking/engine/bookingEngine.ts` |
+| **WhatsApp Business Integration** | Manual `WHATSAPP` booking source recorded on appointments; no live API | `FUTURE_INTEGRATION` | Add deep-link prefill or WhatsApp Cloud API webhook/notification templates | `src/booking/domain/models.ts` (`BookingSource`) |
+| **Deposit & Payment Processing** | `PaymentSummary` snapshot fields prepared on `Appointment` | `FUTURE_INTEGRATION` | Connect Stripe/Checkout intent creation, webhook verification, and refund ledger | `src/booking/domain/models.ts` (`PaymentSummary`) |
+| **Catalog & Schedule Editor UI** | Read-only Services & Specialists matrix in `/admin` | `FUTURE_INTEGRATION` | Add CRUD screens for services, pricing, staff profiles, business hours, and holiday exceptions | `src/components/admin/AdminDashboard.tsx` |
