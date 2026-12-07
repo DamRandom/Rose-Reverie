@@ -75,6 +75,7 @@ const BookingSection = () => {
   const [viewYear, setViewYear] = useState(() => new Date().getFullYear());
   const [viewMonth, setViewMonth] = useState(() => new Date().getMonth());
   const [monthAvailability, setMonthAvailability] = useState<Record<string, number>>({});
+  const [loadingMonth, setLoadingMonth] = useState(false);
   const [daySlots, setDaySlots] = useState<TimeSlot[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
@@ -155,31 +156,39 @@ const BookingSection = () => {
       }
     }
 
-    Promise.all(
-      datesToCheck.map(async (dateStr) => {
-        const slots = await runtime.engine.getAvailableSlots({
-          professionalId: selectedProId,
-          serviceId: selectedServiceId,
-          date: dateStr,
-          enforceAdvanceWindow: true,
-        });
-        return [dateStr, slots.length] as const;
+    Promise.resolve()
+      .then(() => {
+        if (active) setLoadingMonth(true);
+        return Promise.all(
+          datesToCheck.map(async (dateStr) => {
+            const slots = await runtime.engine.getAvailableSlots({
+              professionalId: selectedProId,
+              serviceId: selectedServiceId,
+              date: dateStr,
+              enforceAdvanceWindow: true,
+            });
+            return [dateStr, slots.length] as const;
+          })
+        );
       })
-    ).then((entries) => {
-      if (!active) return;
-      const map: Record<string, number> = {};
-      for (const [d, count] of entries) {
-        map[d] = count;
-      }
-      setMonthAvailability(map);
+      .then((entries) => {
+        if (!active) return;
+        const map: Record<string, number> = {};
+        for (const [d, count] of entries) {
+          map[d] = count;
+        }
+        setMonthAvailability(map);
 
-      // Auto-select first available date if none is selected yet
-      setSelectedDate((current) => {
-        if (current && (map[current] ?? 0) > 0) return current;
-        const firstAvailable = entries.find(([, count]) => count > 0)?.[0];
-        return firstAvailable ?? current;
+        // Auto-select first available date if none is selected yet
+        setSelectedDate((current) => {
+          if (current && (map[current] ?? 0) > 0) return current;
+          const firstAvailable = entries.find(([, count]) => count > 0)?.[0];
+          return firstAvailable ?? current;
+        });
+      })
+      .finally(() => {
+        if (active) setLoadingMonth(false);
       });
-    });
 
     return () => {
       active = false;
@@ -323,7 +332,7 @@ const BookingSection = () => {
       if (err instanceof BookingError) {
         setSubmitError(err.message);
       } else {
-        setSubmitError("Unable to complete booking. Please try another time slot.");
+        setSubmitError(t.booking.submitFallbackError);
       }
     } finally {
       setIsSubmitting(false);
@@ -375,7 +384,7 @@ const BookingSection = () => {
         }}
       />
 
-      <div className="container mx-auto px-6 sm:px-8 lg:px-16 relative z-10">
+      <div className="container mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left: Titles & Vertical Step Rail */}
           <div className="lg:col-span-5 flex flex-col gap-6">
@@ -458,7 +467,7 @@ const BookingSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[520px] flex flex-col relative overflow-hidden"
+            className="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 min-h-[520px] flex flex-col relative overflow-hidden"
           >
             {/* Mobile step counter */}
             {step <= 5 && (
@@ -803,7 +812,7 @@ const BookingSection = () => {
                         {selectedDate ? ` · ${selectedDate}` : ""}
                       </p>
 
-                      {loadingSlots ? (
+                      {loadingSlots || loadingMonth ? (
                         <p
                           className="font-sans text-xs py-4"
                           style={{ color: "var(--color-muted)" }}
@@ -1289,14 +1298,14 @@ const BookingSection = () => {
                     >
                       {t.booking.newBooking}
                     </button>
-                    <a
-                      href="#about"
+                    <button
+                      type="button"
                       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                       className="font-sans text-xs uppercase tracking-widest py-2 px-3 transition-colors hover:text-accent"
                       style={{ color: "var(--color-muted)" }}
                     >
                       {t.booking.returnToSite}
-                    </a>
+                    </button>
                   </div>
                 </motion.div>
               )}

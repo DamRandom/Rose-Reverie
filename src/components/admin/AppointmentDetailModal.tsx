@@ -74,6 +74,14 @@ export default function AppointmentDetailModal({
   const isTerminal = validTransitions.length === 0;
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
     let active = true;
     engine.listEligibleProfessionalsForService(editServiceId).then((list) => {
       if (!active) return;
@@ -221,6 +229,9 @@ export default function AppointmentDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Appointment ${appointment.referenceCode}`}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       style={{ background: "rgba(12, 20, 21, 0.82)", backdropFilter: "blur(6px)" }}
     >

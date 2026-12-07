@@ -263,6 +263,7 @@ export class DemoBookingAdapter implements BookingDataAdapter {
 
     this.appointments = {
       list: async (filter?: AppointmentFilter): Promise<Appointment[]> => {
+        this.reloadFromStorage();
         return this.mergedAppointments().filter((appt) => {
           if (
             filter?.professionalId &&
@@ -284,9 +285,11 @@ export class DemoBookingAdapter implements BookingDataAdapter {
         });
       },
       getById: async (id: string): Promise<Appointment | null> => {
+        this.reloadFromStorage();
         return this.mergedAppointments().find((a) => a.id === id) ?? null;
       },
       create: async (appointment: Appointment): Promise<Appointment> => {
+        this.reloadFromStorage();
         const copy: Appointment = {
           ...appointment,
           payment: { ...appointment.payment },
@@ -296,6 +299,7 @@ export class DemoBookingAdapter implements BookingDataAdapter {
         return { ...copy, payment: { ...copy.payment } };
       },
       update: async (id, patch): Promise<Appointment> => {
+        this.reloadFromStorage();
         const userIdx = this.delta.userAppointments.findIndex(
           (a) => a.id === id
         );

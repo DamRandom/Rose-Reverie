@@ -53,6 +53,14 @@ export default function ManualBookingModal({
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
     if (!serviceId) return;
     let active = true;
     engine.listEligibleProfessionalsForService(serviceId).then((list) => {
@@ -142,6 +150,9 @@ export default function ManualBookingModal({
       role="dialog"
       aria-modal="true"
       aria-label="Create Manual Appointment"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       style={{ background: "rgba(12, 20, 21, 0.82)", backdropFilter: "blur(6px)" }}
     >

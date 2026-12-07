@@ -301,7 +301,7 @@ export default function AdminDashboard() {
             <span className="font-serif text-2xl font-light tracking-wider">
               ROSÉ{" "}
               <em
-                className="italic not-italic"
+                className="italic"
                 style={{ color: "var(--color-primary-text)" }}
               >
                 Admin
@@ -519,7 +519,7 @@ export default function AdminDashboard() {
                 </span>
               </div>
 
-              <div className="hidden md:flex items-center gap-2">
+              <div className="hidden xl:flex items-center gap-2">
                 {(["day", "week"] as const).map((mode) => (
                   <button
                     key={mode}
@@ -543,9 +543,9 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Desktop Week View */}
+            {/* Desktop Week View (xl+ prevents 768px tablet cramping) */}
             {calendarMode === "week" && (
-              <div className="hidden md:grid md:grid-cols-7 gap-3">
+              <div className="hidden xl:grid xl:grid-cols-7 gap-3">
                 {weekDates.map((dateStr) => {
                   const dayItems = baseFiltered.filter((a) => a.date === dateStr);
                   const isToday = dateStr === todayDate;
@@ -636,8 +636,8 @@ export default function AdminDashboard() {
               </div>
             )}
 
-            {/* Day View (Desktop when Day selected, and compact mobile agenda always) */}
-            <div className={calendarMode === "week" ? "md:hidden" : "block"}>
+            {/* Day View (xl when Day selected, and compact mobile/tablet agenda below xl) */}
+            <div className={calendarMode === "week" ? "xl:hidden" : "block"}>
               {(() => {
                 const dayItems = baseFiltered.filter(
                   (a) => a.date === selectedDate
@@ -798,7 +798,15 @@ export default function AdminDashboard() {
                       return (
                         <tr
                           key={appt.id}
+                          tabIndex={0}
+                          role="button"
                           onClick={() => setSelectedAppointmentId(appt.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setSelectedAppointmentId(appt.id);
+                            }
+                          }}
                           className="border-b cursor-pointer hover:bg-primary/5 transition-colors font-sans text-xs"
                           style={{ borderColor: "var(--color-border)" }}
                         >
@@ -969,6 +977,9 @@ export default function AdminDashboard() {
           role="dialog"
           aria-modal="true"
           aria-label="Reset Demo Data"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowResetConfirm(false);
+          }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
             background: "rgba(12, 20, 21, 0.82)",

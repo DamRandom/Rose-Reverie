@@ -81,7 +81,7 @@ export default function BookingCalendar({
 
   return (
     <div
-      className="rounded-2xl p-4 sm:p-5"
+      className="rounded-2xl p-3 sm:p-5"
       style={{
         background: "rgba(24, 37, 38, 0.45)",
         border: "1px solid var(--color-border)",

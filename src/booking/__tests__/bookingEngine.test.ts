@@ -471,3 +471,38 @@ test("INTEGRATION 2: Persistence survives reload, recovers from corrupted storag
   const sys3 = setupSystem(sharedStorage);
   assert.equal(sys3.adapter.getDemoStateSummary().userAppointments, 0);
 });
+
+test("INTEGRATION 3: Separate tabs sharing localStorage detect cross-tab bookings without stale reads", async () => {
+  const sharedStorage = new MemoryStorage();
+  const tabA = setupSystem(sharedStorage);
+  const tabB = setupSystem(sharedStorage);
+
+  // Tab A books 10:00 for Sophie
+  await tabA.engine.createBooking({
+    professionalId: "pro_sophie",
+    serviceId: "haircut",
+    date: TEST_DATE,
+    startTime: "10:00",
+    customer: { fullName: "Tab A Client", phone: "+33688888881" },
+    now: FIXED_NOW,
+  });
+
+  // Tab B (without manually firing a storage event) attempts to book the same slot -> must reject!
+  await assert.rejects(
+    () =>
+      tabB.engine.createBooking({
+        professionalId: "pro_sophie",
+        serviceId: "haircut",
+        date: TEST_DATE,
+        startTime: "10:00",
+        customer: { fullName: "Tab B Client", phone: "+33688888882" },
+        now: FIXED_NOW,
+      }),
+    (err: unknown) => err instanceof BookingError && err.code === "SLOT_UNAVAILABLE"
+  );
+
+  // Tab B sees Tab A's booking in its appointment list
+  const tabBList = await tabB.engine.listAppointments({ date: TEST_DATE });
+  assert.equal(tabBList.length, 1);
+  assert.equal(tabBList[0].startTime, "10:00");
+});

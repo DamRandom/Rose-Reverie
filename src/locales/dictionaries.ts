@@ -123,6 +123,7 @@ export interface Dictionary {
     notesPlaceholder: string;
     validationNameRequired: string;
     validationPhoneRequired: string;
+    submitFallbackError: string;
     summaryTitle: string;
     editDetails: string;
     conditionsTitle: string;
@@ -353,6 +354,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       notesPlaceholder: "Type de cheveux, préférences ou demandes spéciales...",
       validationNameRequired: "Veuillez saisir votre nom complet (minimum 2 caractères).",
       validationPhoneRequired: "Veuillez saisir un numéro de téléphone valide.",
+      submitFallbackError: "Impossible de finaliser la réservation. Veuillez choisir un autre créneau.",
       summaryTitle: "Vérifiez votre réservation",
       editDetails: "Modifier",
       conditionsTitle: "Conditions",
@@ -581,6 +583,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       notesPlaceholder: "Hair type, preferences, or special requests...",
       validationNameRequired: "Please enter your full name (at least 2 characters).",
       validationPhoneRequired: "Please enter a valid phone number.",
+      submitFallbackError: "Unable to complete booking. Please select another time slot.",
       summaryTitle: "Review your booking",
       editDetails: "Edit",
       conditionsTitle: "Booking Conditions",
@@ -809,6 +812,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       notesPlaceholder: "Tipo de cabello, preferencias o solicitudes especiales...",
       validationNameRequired: "Por favor ingresa tu nombre completo (mínimo 2 caracteres).",
       validationPhoneRequired: "Por favor ingresa un número de teléfono válido.",
+      submitFallbackError: "No se pudo completar la reserva. Por favor elige otro horario.",
       summaryTitle: "Revisa tu reserva",
       editDetails: "Editar",
       conditionsTitle: "Condiciones",
