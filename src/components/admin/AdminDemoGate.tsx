@@ -15,7 +15,7 @@ interface AdminDemoGateProps {
  */
 export default function AdminDemoGate({ onEnter }: AdminDemoGateProps) {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-16 relative overflow-hidden">
+    <div className="min-h-[100svh] flex items-center justify-center px-4 sm:px-6 py-10 sm:py-16 relative overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -25,7 +25,7 @@ export default function AdminDemoGate({ onEnter }: AdminDemoGateProps) {
         }}
       />
 
-      <div className="glass-panel rounded-3xl p-8 sm:p-12 max-w-lg w-full relative z-10 flex flex-col gap-6">
+      <div className="glass-panel rounded-3xl p-6 sm:p-12 max-w-lg w-full relative z-10 flex flex-col gap-5 sm:gap-6">
         <div className="flex items-center gap-3">
           <span
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-sans text-[0.65rem] uppercase tracking-[0.22em]"

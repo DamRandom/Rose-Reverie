@@ -76,22 +76,22 @@ const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed z-50 top-0 left-0 right-0 w-full transition-all duration-500"
+        className="fixed z-50 top-0 left-0 right-0 w-full transition-all duration-500 pt-[max(0.75rem,env(safe-area-inset-top))]"
         style={{
-          background: scrolled ? "rgba(24, 37, 38, 0.85)" : "transparent",
+          background: scrolled ? "rgba(24, 37, 38, 0.88)" : "transparent",
           backdropFilter: scrolled ? "blur(12px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
           borderBottom: scrolled
             ? "1px solid rgba(166, 101, 101, 0.15)"
             : "1px solid transparent",
-          padding: scrolled ? "1rem 0" : "2rem 0",
+          paddingBottom: scrolled ? "0.75rem" : "1.25rem",
         }}
       >
-        <div className="container mx-auto px-6 lg:px-16 flex items-center justify-between">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-16 flex items-center justify-between lg:py-2">
           {/* ── Left: Logo ── */}
           <Link
             href="/"
-            className="group flex items-center z-50 relative w-48 h-12 sm:w-64 sm:h-16 lg:w-72 lg:h-20"
+            className="group flex items-center z-50 relative w-40 h-10 sm:w-56 sm:h-14 lg:w-72 lg:h-20 shrink-0"
           >
             <span className="sr-only">{siteConfig.name}</span>
             <Image
@@ -277,40 +277,52 @@ const Navbar = () => {
                 ))}
               </div>
 
-              {/* Mobile Language Selector */}
+              {/* Mobile Drawer Primary CTA + Language Selector */}
               <motion.div
-                role="group"
-                aria-label={t.nav.languageLabel}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute bottom-12 left-8 flex items-center gap-4"
+                transition={{ delay: 0.45 }}
+                className="mt-10 flex flex-col gap-6"
               >
-                {LANGUAGES.map((lang) => {
-                  const isSelected = locale === lang.code;
-                  return (
-                    <button
-                      key={lang.code}
-                      type="button"
-                      onClick={() => {
-                        setLocale(lang.code);
-                        closeMenu();
-                      }}
-                      aria-pressed={isSelected}
-                      className="font-sans text-sm uppercase tracking-widest transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
-                      style={{
-                        color: isSelected
-                          ? "var(--color-primary-text)"
-                          : "var(--color-muted)",
-                        borderBottom: isSelected
-                          ? "1px solid var(--color-primary)"
-                          : "none",
-                      }}
-                    >
-                      {lang.label}
-                    </button>
-                  );
-                })}
+                <a
+                  href="#booking"
+                  onClick={closeMenu}
+                  className="btn-primary w-full sm:w-fit"
+                >
+                  {t.nav.book}
+                </a>
+
+                <div
+                  role="group"
+                  aria-label={t.nav.languageLabel}
+                  className="flex items-center gap-4 pb-[env(safe-area-inset-bottom)]"
+                >
+                  {LANGUAGES.map((lang) => {
+                    const isSelected = locale === lang.code;
+                    return (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => {
+                          setLocale(lang.code);
+                          closeMenu();
+                        }}
+                        aria-pressed={isSelected}
+                        className="font-sans text-sm uppercase tracking-widest transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                        style={{
+                          color: isSelected
+                            ? "var(--color-primary-text)"
+                            : "var(--color-muted)",
+                          borderBottom: isSelected
+                            ? "1px solid var(--color-primary)"
+                            : "none",
+                        }}
+                      >
+                        {lang.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </motion.div>
             </div>
           </motion.div>

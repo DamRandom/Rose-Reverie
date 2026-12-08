@@ -153,13 +153,18 @@ export default function ManualBookingModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
       style={{ background: "rgba(12, 20, 21, 0.82)", backdropFilter: "blur(6px)" }}
     >
       <div
-        className="glass-panel-dark rounded-3xl p-6 sm:p-8 max-w-xl w-full my-auto max-h-[90vh] overflow-y-auto"
+        className="glass-panel-dark rounded-t-3xl sm:rounded-3xl px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 max-w-xl w-full sm:my-auto max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto"
         style={{ borderColor: "rgba(166,101,101,0.28)" }}
       >
+        <div
+          aria-hidden="true"
+          className="sm:hidden mx-auto mb-3 h-1 w-10 rounded-full"
+          style={{ background: "rgba(166,101,101,0.35)" }}
+        />
         <div className="flex items-center justify-between mb-6">
           <div>
             <p
@@ -374,6 +379,7 @@ export default function ManualBookingModal({
               <input
                 id="manual-phone"
                 type="tel"
+                inputMode="tel"
                 required
                 placeholder="+33 6 00 00 00 00"
                 value={phone}
@@ -393,6 +399,7 @@ export default function ManualBookingModal({
               <input
                 id="manual-email"
                 type="email"
+                inputMode="email"
                 placeholder="client@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -438,7 +445,7 @@ export default function ManualBookingModal({
           )}
 
           <div
-            className="pt-4 border-t flex justify-end gap-3"
+            className="pt-4 border-t flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3"
             style={{ borderColor: "var(--color-border)" }}
           >
             <button type="button" onClick={onClose} className="btn-ghost">

@@ -81,27 +81,27 @@ export default function BookingCalendar({
 
   return (
     <div
-      className="rounded-2xl p-3 sm:p-5"
+      className="rounded-2xl p-2.5 sm:p-5"
       style={{
         background: "rgba(24, 37, 38, 0.45)",
         border: "1px solid var(--color-border)",
       }}
     >
       {/* Month Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
         <button
           type="button"
           onClick={handlePrev}
           disabled={!canGoPrev}
           aria-label={prevLabel}
-          className="min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center transition-colors hover:border-primary disabled:opacity-25 disabled:pointer-events-none"
+          className="min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center transition-colors hover:border-primary disabled:opacity-25 disabled:pointer-events-none"
           style={{ borderColor: "var(--color-border)", color: "var(--color-fg)" }}
         >
           <ChevronLeft size={16} aria-hidden="true" />
         </button>
 
         <p
-          className="font-serif text-lg font-light tracking-wide"
+          className="font-serif text-base sm:text-lg font-light tracking-wide"
           style={{ color: "var(--color-fg)" }}
         >
           {monthLabel}
@@ -112,7 +112,7 @@ export default function BookingCalendar({
           onClick={handleNext}
           disabled={!canGoNext}
           aria-label={nextLabel}
-          className="min-w-[40px] min-h-[40px] rounded-full border flex items-center justify-center transition-colors hover:border-primary disabled:opacity-25 disabled:pointer-events-none"
+          className="min-w-[44px] min-h-[44px] rounded-full border flex items-center justify-center transition-colors hover:border-primary disabled:opacity-25 disabled:pointer-events-none"
           style={{ borderColor: "var(--color-border)", color: "var(--color-fg)" }}
         >
           <ChevronRight size={16} aria-hidden="true" />
@@ -120,11 +120,11 @@ export default function BookingCalendar({
       </div>
 
       {/* Weekday Headers */}
-      <div className="grid grid-cols-7 gap-1 mb-2">
+      <div className="grid grid-cols-7 gap-0.5 sm:gap-1 mb-1.5 sm:mb-2">
         {weekdaysShort.map((wd) => (
           <div
             key={wd}
-            className="text-center font-sans text-[0.65rem] uppercase tracking-[0.18em] py-1"
+            className="text-center font-sans text-[0.62rem] sm:text-[0.65rem] uppercase tracking-[0.08em] sm:tracking-[0.18em] py-1"
             style={{ color: "var(--color-muted)" }}
           >
             {wd}
@@ -133,7 +133,7 @@ export default function BookingCalendar({
       </div>
 
       {/* Day Grid */}
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
         {cells.map((cell, idx) => {
           if (!cell) {
             return <div key={`empty-${idx}`} aria-hidden="true" />;
@@ -153,7 +153,7 @@ export default function BookingCalendar({
               onClick={() => onSelectDate(cell.date)}
               aria-pressed={isSelected}
               aria-label={cell.date}
-              className="relative min-h-[40px] rounded-xl font-sans text-xs flex flex-col items-center justify-center transition-all disabled:opacity-25 disabled:cursor-not-allowed"
+              className="relative min-h-[38px] sm:min-h-[42px] rounded-xl font-sans text-[0.8rem] sm:text-xs flex flex-col items-center justify-center transition-all disabled:opacity-25 disabled:cursor-not-allowed"
               style={{
                 background: isSelected
                   ? "linear-gradient(135deg, #A66565, #733848)"

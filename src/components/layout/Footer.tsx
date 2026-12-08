@@ -27,7 +27,7 @@ const Footer = () => {
 
   return (
     <footer
-      className="relative overflow-hidden pt-24 pb-10"
+      className="relative overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
       style={{ borderTop: "1px solid var(--color-border)" }}
     >
       {/* Ambient glow */}
@@ -40,8 +40,8 @@ const Footer = () => {
         }}
       />
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 mb-16">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 mb-12 lg:mb-16">
           {/* Brand */}
           <div className="md:col-span-5 flex flex-col gap-6">
             <Link

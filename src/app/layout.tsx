@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./(page)/globals.css";
 import { Providers } from "@/app/providers";
 import { siteConfig } from "@/config/site";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#182526",
+};
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",

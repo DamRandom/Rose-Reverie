@@ -22,12 +22,12 @@ const TeamCard = ({ member, index }: TeamCardProps) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.8, delay: DELAYS[index] }}
-    className="group glass-panel rounded-3xl p-8 flex flex-col items-center text-center h-full transition-all duration-400 hover:border-primary/25"
+    className="group glass-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center h-full transition-all duration-400 hover:border-primary/25"
   >
     {/* Avatar arch */}
     <div
       aria-hidden="true"
-      className="relative w-28 h-36 mb-8 flex items-end justify-center overflow-hidden"
+      className="relative w-28 h-36 mb-6 sm:mb-8 flex items-end justify-center overflow-hidden"
       style={{
         borderRadius: "100px 100px 16px 16px",
         background:
@@ -98,7 +98,7 @@ const TeamSection = () => {
   );
 
   return (
-    <section id="team" className="relative overflow-hidden py-32 lg:py-40">
+    <section id="team" className="relative overflow-hidden py-16 sm:py-24 lg:py-40">
       {/* Background glow */}
       <div
         aria-hidden="true"
@@ -122,9 +122,9 @@ const TeamSection = () => {
         04
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-20">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-16 lg:mb-20">
           <SectionLabel label={t.team.label} align="center" />
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -205,7 +205,7 @@ const TeamSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-center mt-16"
+          className="text-center mt-10 sm:mt-14 lg:mt-16"
         >
           <p className="font-sans text-sm mb-6" style={{ color: "var(--color-muted)" }}>
             {t.team.ctaTitle}

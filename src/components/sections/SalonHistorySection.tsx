@@ -9,7 +9,7 @@ const SalonHistorySection = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="relative py-32 lg:py-40 overflow-hidden">
+    <section className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
       {/* Decorative symbol */}
       <div
         aria-hidden="true"
@@ -23,10 +23,10 @@ const SalonHistorySection = () => {
         ✦
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           {/* Left: Title */}
-          <div className="flex flex-col gap-8 lg:sticky lg:top-32">
+          <div className="flex flex-col gap-6 lg:gap-8 lg:sticky lg:top-32">
             <SectionLabel label={t.history.label} />
 
             <motion.h2
@@ -88,7 +88,7 @@ const SalonHistorySection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.55 }}
-              className="grid grid-cols-3 gap-8 pt-8 mt-2"
+              className="grid grid-cols-3 gap-4 sm:gap-8 pt-6 sm:pt-8 mt-2"
               style={{ borderTop: "1px solid var(--color-border)" }}
             >
               {[
@@ -127,7 +127,7 @@ const SalonHistorySection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.18 }}
-                className="flex gap-8 pb-12 relative"
+                className="flex gap-5 sm:gap-8 pb-9 sm:pb-12 relative"
               >
                 {/* Dot */}
                 <div aria-hidden="true" className="relative flex-shrink-0 mt-1">

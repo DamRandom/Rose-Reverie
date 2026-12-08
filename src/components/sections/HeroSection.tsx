@@ -34,9 +34,9 @@ const HeroSection = () => {
   ];
 
   return (
-    <section className="relative w-full min-h-screen flex overflow-hidden">
+    <section className="relative w-full min-h-[100svh] lg:min-h-screen flex overflow-hidden">
       {/* ── LEFT PANEL — Text ─────────────────────── */}
-      <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 sm:px-14 lg:px-20 pt-32 pb-20 lg:pt-40 lg:pb-20">
+      <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-5 sm:px-14 lg:px-20 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-20">
         {/* Ambient glow behind text */}
         <div
           aria-hidden="true"
@@ -51,16 +51,16 @@ const HeroSection = () => {
           variants={stagger.container}
           initial="hidden"
           animate="show"
-          className="relative flex flex-col gap-8 max-w-lg"
+          className="relative flex flex-col gap-6 sm:gap-8 max-w-lg"
         >
           {/* Main heading (single semantic H1 preserving two-line stacked reveal) */}
           <h1 className="flex flex-col">
             <span className="overflow-hidden block">
               <motion.span
                 variants={stagger.item}
-                className="block font-serif font-light leading-[0.8]"
+                className="block font-serif font-light leading-[0.82]"
                 style={{
-                  fontSize: "clamp(4rem, 10vw, 8rem)",
+                  fontSize: "clamp(3.25rem, 12vw, 8rem)",
                   color: "var(--color-fg)",
                   letterSpacing: "-0.02em",
                 }}
@@ -69,12 +69,12 @@ const HeroSection = () => {
               </motion.span>
             </span>
 
-            <span className="overflow-hidden block -mt-2">
+            <span className="overflow-hidden block -mt-1.5 sm:-mt-2">
               <motion.span
                 variants={stagger.item}
-                className="block font-serif font-light italic leading-[0.85] text-gradient"
+                className="block font-serif font-light italic leading-[0.88] text-gradient"
                 style={{
-                  fontSize: "clamp(3.5rem, 9vw, 7rem)",
+                  fontSize: "clamp(2.85rem, 10.5vw, 7rem)",
                   letterSpacing: "-0.01em",
                 }}
               >
@@ -113,7 +113,7 @@ const HeroSection = () => {
           {/* Stats row */}
           <motion.div
             variants={stagger.item}
-            className="flex gap-10 mt-4 pt-8"
+            className="grid grid-cols-3 gap-3 sm:flex sm:gap-10 mt-2 sm:mt-4 pt-6 sm:pt-8"
             style={{ borderTop: "1px solid var(--color-border)" }}
           >
             {stats.map((stat) => (

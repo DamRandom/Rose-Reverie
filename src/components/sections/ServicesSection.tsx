@@ -16,7 +16,7 @@ const ServicesSection = () => {
   const primaryCopy = t.services.catalog[primaryService.id];
 
   return (
-    <section id="services" className="relative py-32 lg:py-40 overflow-hidden">
+    <section id="services" className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
       {/* Ambient glow */}
       <div
         aria-hidden="true"
@@ -40,9 +40,9 @@ const ServicesSection = () => {
         02
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-10 sm:mb-14 lg:mb-16">
           <div className="flex flex-col gap-6">
             <SectionLabel label={t.services.label} />
             <motion.h2
@@ -84,8 +84,7 @@ const ServicesSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="md:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer text-left w-full"
-            style={{ height: "min(70vh, 580px)" }}
+            className="md:col-span-7 group relative rounded-3xl overflow-hidden cursor-pointer text-left w-full h-[360px] sm:h-[440px] md:h-[min(70vh,580px)]"
           >
             <Image
               src={primaryService.image}
@@ -106,13 +105,13 @@ const ServicesSection = () => {
             {/* Numeral */}
             <div
               aria-hidden="true"
-              className="absolute top-8 right-8 font-serif text-6xl font-light leading-none select-none"
+              className="absolute top-6 right-6 md:top-8 md:right-8 font-serif text-5xl md:text-6xl font-light leading-none select-none"
               style={{ color: "rgba(166,101,101,0.2)" }}
             >
               {primaryService.numeral}
             </div>
 
-            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-10 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 md:group-focus-visible:translate-y-0 transition-transform duration-500 ease-out">
+            <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 md:p-10 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 md:group-focus-visible:translate-y-0 transition-transform duration-500 ease-out">
               <p
                 className="font-sans text-[0.65rem] uppercase tracking-[0.25em] mb-3"
                 style={{ color: "var(--color-primary-text)" }}
@@ -161,8 +160,7 @@ const ServicesSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8, delay: (i + 1) * 0.15 }}
-                  className="group relative rounded-3xl overflow-hidden cursor-pointer flex-1 text-left w-full"
-                  style={{ minHeight: "260px" }}
+                  className="group relative rounded-3xl overflow-hidden cursor-pointer flex-1 text-left w-full min-h-[240px] md:min-h-[260px]"
                 >
                   <Image
                     src={service.image}

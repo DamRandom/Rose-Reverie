@@ -287,30 +287,31 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-20">
+    <div className="min-h-screen bg-background text-foreground pb-24 md:pb-20">
       {/* ── Top Operational Bar ── */}
       <header
         className="sticky top-0 z-30 backdrop-blur-md"
         style={{
-          background: "rgba(24, 37, 38, 0.9)",
+          background: "rgba(24, 37, 38, 0.92)",
           borderBottom: "1px solid var(--color-border)",
+          paddingTop: "env(safe-area-inset-top)",
         }}
       >
-        <div className="container mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="relative w-40 h-10 sm:w-48 sm:h-12 shrink-0">
+        <div className="container mx-auto px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="relative w-32 h-8 sm:w-48 sm:h-12 shrink-0">
               <span className="sr-only">{siteConfig.name}</span>
               <Image
                 src={siteConfig.logo.horizontal}
                 alt={siteConfig.name}
                 fill
-                sizes="(max-width: 640px) 160px, 192px"
+                sizes="(max-width: 640px) 128px, 192px"
                 className="object-contain object-left"
                 priority
               />
             </div>
             <span
-              className="px-2.5 py-1 rounded-full font-sans text-[0.6rem] uppercase tracking-[0.2em]"
+              className="hidden lg:inline-flex px-2.5 py-1 rounded-full font-sans text-[0.6rem] uppercase tracking-[0.2em] whitespace-nowrap"
               style={{
                 background: "rgba(166,101,101,0.15)",
                 border: "1px solid rgba(166,101,101,0.3)",
@@ -321,24 +322,26 @@ export default function AdminDashboard() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setShowManualModal(true)}
-              className="btn-primary !py-2.5 !px-5"
+              className="btn-primary !py-2 !px-3.5 sm:!py-2.5 sm:!px-5 !min-h-[40px]"
             >
               <Plus size={14} aria-hidden="true" />
-              New Booking
+              <span className="sm:hidden">New</span>
+              <span className="hidden sm:inline">New Booking</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="btn-ghost !py-2.5 !px-4"
+              aria-label="Reset Demo"
+              className="btn-ghost !py-2 !px-2.5 sm:!py-2.5 sm:!px-4 !min-h-[40px] !min-w-[40px]"
               title="Restore initial demo seed data"
             >
               <RotateCcw size={13} aria-hidden="true" />
-              Reset Demo
+              <span className="hidden sm:inline">Reset Demo</span>
             </button>
 
             <button
@@ -354,10 +357,24 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 sm:px-8 pt-8 flex flex-col gap-8">
+      <main className="container mx-auto px-4 sm:px-8 pt-5 sm:pt-8 flex flex-col gap-5 sm:gap-8">
+        {/* Mobile & tablet demo indicator (< lg) */}
+        <div className="lg:hidden flex items-center justify-between">
+          <span
+            className="inline-flex px-2.5 py-1 rounded-full font-sans text-[0.58rem] uppercase tracking-[0.18em]"
+            style={{
+              background: "rgba(166,101,101,0.14)",
+              border: "1px solid rgba(166,101,101,0.3)",
+              color: "var(--color-primary-text)",
+            }}
+          >
+            Demo Mode · Local Storage
+          </span>
+        </div>
+
         {/* ── 4.1 Overview KPI Strip ── */}
         <section aria-label="Salon Overview">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3.5">
             {[
               { label: "Today", value: metrics.today },
               { label: "Upcoming", value: metrics.upcoming },
@@ -368,15 +385,15 @@ export default function AdminDashboard() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="glass-panel rounded-2xl p-4 flex flex-col gap-1"
+                className="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col gap-0.5 sm:gap-1"
               >
                 <span
-                  className="font-sans text-[0.6rem] uppercase tracking-[0.22em]"
+                  className="font-sans text-[0.55rem] sm:text-[0.6rem] uppercase tracking-[0.14em] sm:tracking-[0.22em] truncate"
                   style={{ color: "var(--color-muted)" }}
                 >
                   {stat.label}
                 </span>
-                <span className="font-serif text-3xl font-light text-gradient">
+                <span className="font-serif text-2xl sm:text-3xl font-light text-gradient leading-tight">
                   {stat.value}
                 </span>
               </div>
@@ -384,9 +401,9 @@ export default function AdminDashboard() {
           </div>
         </section>
 
-        {/* ── Navigation Tabs & Shared Filters ── */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* ── Navigation Tabs (Desktop) & Shared Filters ── */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+          <div className="hidden md:flex flex-wrap items-center gap-2">
             {(
               [
                 { id: "calendar", label: "Calendar", icon: Calendar },
@@ -417,12 +434,12 @@ export default function AdminDashboard() {
           </div>
 
           {activeTab !== "catalog" && (
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
               <select
                 aria-label="Filter by specialist"
                 value={filterProId}
                 onChange={(e) => setFilterProId(e.target.value)}
-                className="px-3.5 py-2 rounded-full border bg-[#182526] font-sans text-xs"
+                className="w-full sm:w-auto px-2.5 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 rounded-full border bg-[#182526] font-sans text-[0.7rem] sm:text-xs truncate"
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <option value="ALL">All Specialists</option>
@@ -437,7 +454,7 @@ export default function AdminDashboard() {
                 aria-label="Filter by status"
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-3.5 py-2 rounded-full border bg-[#182526] font-sans text-xs"
+                className="w-full sm:w-auto px-2.5 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 rounded-full border bg-[#182526] font-sans text-[0.7rem] sm:text-xs truncate"
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <option value="ALL">All Statuses</option>
@@ -454,7 +471,7 @@ export default function AdminDashboard() {
                 aria-label="Filter by booking source"
                 value={filterSource}
                 onChange={(e) => setFilterSource(e.target.value)}
-                className="px-3.5 py-2 rounded-full border bg-[#182526] font-sans text-xs"
+                className="w-full sm:w-auto px-2.5 sm:px-3.5 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 rounded-full border bg-[#182526] font-sans text-[0.7rem] sm:text-xs truncate"
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <option value="ALL">All Sources</option>
@@ -748,51 +765,107 @@ export default function AdminDashboard() {
                   className="absolute left-3.5 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--color-muted)" }}
                 />
-                <input
-                  type="search"
-                  aria-label="Search appointments"
-                  placeholder="Search client, reference, phone, service..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-full border bg-transparent font-sans text-xs"
-                  style={{ borderColor: "var(--color-border)" }}
-                />
+                  <input
+                    type="search"
+                    aria-label="Search appointments"
+                    placeholder="Search client, reference, phone, service..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2.5 min-h-[44px] sm:min-h-0 rounded-full border bg-transparent font-sans text-sm sm:text-xs"
+                    style={{ borderColor: "var(--color-border)" }}
+                  />
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <input
+                    type="date"
+                    aria-label="Filter list by date"
+                    value={filterListDate}
+                    onChange={(e) => setFilterListDate(e.target.value)}
+                    className="w-full sm:w-auto px-4 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-full border bg-transparent font-sans text-sm sm:text-xs"
+                    style={{
+                      borderColor: "var(--color-border)",
+                      colorScheme: "dark",
+                    }}
+                  />
+                  {filterListDate && (
+                    <button
+                      type="button"
+                      onClick={() => setFilterListDate("")}
+                      className="font-sans text-xs underline px-2 min-h-[44px]"
+                      style={{ color: "var(--color-muted)" }}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <input
-                  type="date"
-                  aria-label="Filter list by date"
-                  value={filterListDate}
-                  onChange={(e) => setFilterListDate(e.target.value)}
-                  className="px-4 py-2 rounded-full border bg-transparent font-sans text-xs"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    colorScheme: "dark",
-                  }}
-                />
-                {filterListDate && (
-                  <button
-                    type="button"
-                    onClick={() => setFilterListDate("")}
-                    className="font-sans text-xs underline"
-                    style={{ color: "var(--color-muted)" }}
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-            </div>
+              {listFiltered.length === 0 ? (
+                <p
+                  className="font-sans text-sm py-10 text-center"
+                  style={{ color: "var(--color-muted)" }}
+                >
+                  No appointments match the current filters.
+                </p>
+              ) : (
+                <>
+                  {/* Mobile Card List (< md) */}
+                  <div className="flex flex-col gap-3 md:hidden">
+                    {listFiltered.map((appt) => {
+                      const cust = customerById.get(appt.customerId);
+                      const srv = serviceById.get(appt.serviceId);
+                      const pro = proById.get(appt.professionalId);
+                      return (
+                        <button
+                          key={appt.id}
+                          type="button"
+                          onClick={() => setSelectedAppointmentId(appt.id)}
+                          className="w-full text-left rounded-2xl p-4 border transition-all active:scale-[0.99] hover:border-primary flex flex-col gap-2.5"
+                          style={{
+                            background: "rgba(24,37,38,0.5)",
+                            borderColor: "var(--color-border)",
+                          }}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-sans text-xs font-medium">
+                              {appt.date} · {appt.startTime}–{appt.endTime}
+                            </span>
+                            <span
+                              className="px-2.5 py-0.5 rounded-full text-[0.58rem] uppercase tracking-wider border shrink-0"
+                              style={statusPillStyle(appt.status)}
+                            >
+                              {appt.status}
+                            </span>
+                          </div>
+                          <div>
+                            <p className="font-serif text-lg font-light leading-snug">
+                              {cust?.fullName ?? "Guest"}
+                            </p>
+                            <p
+                              className="font-sans text-xs mt-0.5"
+                              style={{ color: "var(--color-muted)" }}
+                            >
+                              {srv?.name ?? appt.serviceId} · {pro?.name ?? appt.professionalId}
+                            </p>
+                          </div>
+                          <div
+                            className="flex items-center justify-between pt-2 border-t font-sans text-[0.62rem] uppercase tracking-[0.16em]"
+                            style={{
+                              borderColor: "var(--color-border)",
+                              color: "var(--color-muted)",
+                            }}
+                          >
+                            <span>{appt.referenceCode}</span>
+                            <span>{appt.source}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-            {listFiltered.length === 0 ? (
-              <p
-                className="font-sans text-sm py-10 text-center"
-                style={{ color: "var(--color-muted)" }}
-              >
-                No appointments match the current filters.
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
+                  {/* Desktop Table (md+) */}
+                  <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr
@@ -867,8 +940,9 @@ export default function AdminDashboard() {
                       );
                     })}
                   </tbody>
-                </table>
-              </div>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         )}
@@ -961,6 +1035,44 @@ export default function AdminDashboard() {
         )}
       </main>
 
+      {/* ── Mobile Bottom Tab Navigation (< md) ── */}
+      <nav
+        aria-label="Admin sections"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-xl"
+        style={{
+          background: "rgba(24, 37, 38, 0.94)",
+          borderColor: "var(--color-border)",
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
+      >
+        <div className="grid grid-cols-3">
+          {(
+            [
+              { id: "calendar", label: "Calendar", icon: Calendar },
+              { id: "list", label: "Appointments", icon: List },
+              { id: "catalog", label: "Catalog", icon: Scissors },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                aria-current={active ? "page" : undefined}
+                className="flex flex-col items-center justify-center gap-1 py-2.5 min-h-[56px] font-sans text-[0.6rem] uppercase tracking-[0.14em] transition-colors"
+                style={{
+                  color: active ? "var(--color-primary-text)" : "var(--color-muted)",
+                }}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Manual Booking Modal */}
       {showManualModal && (
         <ManualBookingModal
@@ -1000,13 +1112,18 @@ export default function AdminDashboard() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowResetConfirm(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
           style={{
             background: "rgba(12, 20, 21, 0.82)",
             backdropFilter: "blur(6px)",
           }}
         >
-          <div className="glass-panel-dark rounded-3xl p-6 sm:p-8 max-w-md w-full flex flex-col gap-5">
+          <div className="glass-panel-dark rounded-t-3xl sm:rounded-3xl px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 max-w-md w-full flex flex-col gap-5">
+            <div
+              aria-hidden="true"
+              className="sm:hidden mx-auto h-1 w-10 rounded-full"
+              style={{ background: "rgba(166,101,101,0.35)" }}
+            />
             <h2 className="font-serif text-2xl font-light">
               Restore Initial Demo Data?
             </h2>
@@ -1018,7 +1135,7 @@ export default function AdminDashboard() {
               from your browser and restore the original fictional Rosé Reverie
               seed schedule.
             </p>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setShowResetConfirm(false)}

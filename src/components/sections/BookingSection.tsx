@@ -367,7 +367,7 @@ const BookingSection = () => {
   const currency = settings?.currency ?? "EUR";
 
   return (
-    <section id="booking" className="relative py-32 lg:py-40 overflow-hidden">
+    <section id="booking" className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
       {/* Ambient glow */}
       <div
         aria-hidden="true"
@@ -379,9 +379,9 @@ const BookingSection = () => {
       />
 
       <div className="container mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16">
           {/* Left: Titles & Vertical Step Rail */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
             <SectionLabel label={t.booking.label} />
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -461,16 +461,39 @@ const BookingSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 min-h-[520px] flex flex-col relative overflow-hidden"
+            className="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-8 lg:p-10 min-h-[460px] sm:min-h-[520px] flex flex-col relative overflow-hidden"
           >
-            {/* Mobile step counter */}
+            {/* Mobile step progress header */}
             {step <= 5 && (
-              <p
-                className="lg:hidden font-sans text-[0.65rem] uppercase tracking-[0.25em] mb-4"
-                style={{ color: "var(--color-primary-text)" }}
-              >
-                {t.booking.stepCounter} {step} / 5
-              </p>
+              <div className="lg:hidden mb-5">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <p
+                    className="font-sans text-[0.65rem] uppercase tracking-[0.22em]"
+                    style={{ color: "var(--color-primary-text)" }}
+                  >
+                    {t.booking.stepCounter} {step} / 5
+                  </p>
+                  <p
+                    className="font-sans text-[0.65rem] uppercase tracking-[0.16em] truncate"
+                    style={{ color: "var(--color-muted)" }}
+                  >
+                    {stepsMeta[step - 1]?.label}
+                  </p>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="h-[2px] w-full rounded-full overflow-hidden"
+                  style={{ background: "rgba(166,101,101,0.18)" }}
+                >
+                  <div
+                    className="h-full rounded-full transition-all duration-500 ease-out"
+                    style={{
+                      width: `${(step / 5) * 100}%`,
+                      background: "linear-gradient(90deg, #A66565, #BFAAB2)",
+                    }}
+                  />
+                </div>
+              </div>
             )}
 
             <AnimatePresence mode="wait">
@@ -716,7 +739,7 @@ const BookingSection = () => {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="font-sans text-xs uppercase tracking-widest py-2 px-1 transition-colors hover:text-accent"
+                      className="font-sans text-xs uppercase tracking-widest min-h-[44px] inline-flex items-center px-2 transition-colors hover:text-accent"
                       style={{ color: "var(--color-muted)" }}
                     >
                       {t.booking.back}
@@ -797,7 +820,7 @@ const BookingSection = () => {
                         <div
                           role="group"
                           aria-label={t.booking.selectTime}
-                          className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-[180px] overflow-y-auto pr-1"
+                          className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-2.5 md:max-h-[220px] md:overflow-y-auto md:pr-1"
                         >
                           {activeDaySlots.map((slot) => {
                             const isSelected = selectedTime === slot.startTime;
@@ -836,7 +859,7 @@ const BookingSection = () => {
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="font-sans text-xs uppercase tracking-widest py-2 px-1 transition-colors hover:text-accent"
+                      className="font-sans text-xs uppercase tracking-widest min-h-[44px] inline-flex items-center px-2 transition-colors hover:text-accent"
                       style={{ color: "var(--color-muted)" }}
                     >
                       {t.booking.back}
@@ -908,6 +931,7 @@ const BookingSection = () => {
                           id="booking-phone"
                           name="phone"
                           type="tel"
+                          inputMode="tel"
                           autoComplete="tel"
                           required
                           placeholder={t.booking.phonePlaceholder}
@@ -932,6 +956,7 @@ const BookingSection = () => {
                           id="booking-email"
                           name="email"
                           type="email"
+                          inputMode="email"
                           autoComplete="email"
                           placeholder={t.booking.emailPlaceholder}
                           value={email}
@@ -981,7 +1006,7 @@ const BookingSection = () => {
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="font-sans text-xs uppercase tracking-widest py-2 px-1 transition-colors hover:text-accent"
+                        className="font-sans text-xs uppercase tracking-widest min-h-[44px] inline-flex items-center px-2 transition-colors hover:text-accent"
                         style={{ color: "var(--color-muted)" }}
                       >
                         {t.booking.back}
@@ -1061,10 +1086,10 @@ const BookingSection = () => {
                       className="pt-3 mt-1 border-t flex justify-between gap-4"
                       style={{ borderColor: "var(--color-border)" }}
                     >
-                      <span style={{ color: "var(--color-muted)" }}>
+                      <span className="shrink-0" style={{ color: "var(--color-muted)" }}>
                         {t.booking.customerLabel}
                       </span>
-                      <span className="text-right">
+                      <span className="text-right break-all sm:break-normal">
                         {fullName} · {phone}
                         {email ? ` · ${email}` : ""}
                       </span>
@@ -1111,7 +1136,7 @@ const BookingSection = () => {
                       type="button"
                       onClick={() => setStep(4)}
                       disabled={isSubmitting}
-                      className="font-sans text-xs uppercase tracking-widest py-2 px-1 transition-colors hover:text-accent"
+                      className="font-sans text-xs uppercase tracking-widest min-h-[44px] inline-flex items-center px-2 transition-colors hover:text-accent"
                       style={{ color: "var(--color-muted)" }}
                     >
                       {t.booking.back}

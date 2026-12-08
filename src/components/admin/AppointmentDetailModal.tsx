@@ -232,13 +232,18 @@ export default function AppointmentDetailModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
       style={{ background: "rgba(12, 20, 21, 0.82)", backdropFilter: "blur(6px)" }}
     >
       <div
-        className="glass-panel-dark rounded-3xl p-6 sm:p-8 max-w-xl w-full my-auto max-h-[90vh] overflow-y-auto"
+        className="glass-panel-dark rounded-t-3xl sm:rounded-3xl px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8 max-w-xl w-full sm:my-auto max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto"
         style={{ borderColor: "rgba(166,101,101,0.28)" }}
       >
+        <div
+          aria-hidden="true"
+          className="sm:hidden mx-auto mb-3 h-1 w-10 rounded-full"
+          style={{ background: "rgba(166,101,101,0.35)" }}
+        />
         {/* Header */}
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
@@ -342,24 +347,24 @@ export default function AppointmentDetailModal({
                 <span style={{ color: "var(--color-muted)" }}>Specialist</span>
                 <span>{professionalName}</span>
               </div>
-              <div className="flex justify-between">
-                <span style={{ color: "var(--color-muted)" }}>Schedule</span>
-                <span>
+              <div className="flex justify-between gap-3">
+                <span className="shrink-0" style={{ color: "var(--color-muted)" }}>Schedule</span>
+                <span className="text-right">
                   {appointment.date} · {appointment.startTime} –{" "}
                   {appointment.endTime} (buffer until{" "}
                   {appointment.occupiedUntilTime})
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span style={{ color: "var(--color-muted)" }}>Price</span>
+              <div className="flex justify-between gap-3">
+                <span className="shrink-0" style={{ color: "var(--color-muted)" }}>Price</span>
                 <span>
                   {appointment.servicePriceSnapshot}{" "}
                   {appointment.currencySnapshot}
                 </span>
               </div>
-              <div className="flex justify-between">
-                <span style={{ color: "var(--color-muted)" }}>Contact</span>
-                <span>
+              <div className="flex justify-between gap-3">
+                <span className="shrink-0" style={{ color: "var(--color-muted)" }}>Contact</span>
+                <span className="text-right break-all sm:break-normal">
                   {[customer?.phone, customer?.email].filter(Boolean).join(" · ") ||
                     "—"}
                 </span>
@@ -462,6 +467,7 @@ export default function AppointmentDetailModal({
                 <input
                   id="edit-phone"
                   type="tel"
+                  inputMode="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
                   className="input-underline"
@@ -478,6 +484,7 @@ export default function AppointmentDetailModal({
                 <input
                   id="edit-email"
                   type="email"
+                  inputMode="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
                   className="input-underline"
@@ -568,7 +575,7 @@ export default function AppointmentDetailModal({
               />
             </div>
 
-            <div className="pt-4 flex justify-end gap-3">
+            <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
               <button type="button" onClick={() => setTab("overview")} className="btn-ghost">
                 Back
               </button>
@@ -662,7 +669,7 @@ export default function AppointmentDetailModal({
               </select>
             </div>
 
-            <div className="pt-4 flex justify-end gap-3">
+            <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
               <button type="button" onClick={() => setTab("overview")} className="btn-ghost">
                 Back
               </button>
@@ -716,7 +723,7 @@ export default function AppointmentDetailModal({
               <span>I confirm cancelling appointment {appointment.referenceCode}.</span>
             </label>
 
-            <div className="pt-4 flex justify-end gap-3">
+            <div className="pt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
               <button type="button" onClick={() => setTab("overview")} className="btn-ghost">
                 Keep Appointment
               </button>

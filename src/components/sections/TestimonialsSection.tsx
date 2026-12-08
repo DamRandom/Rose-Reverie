@@ -89,9 +89,9 @@ const TestimonialsSection = () => {
   );
 
   return (
-    <section className="relative py-24 lg:py-32 overflow-hidden">
-      <div className="container mx-auto px-8 lg:px-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+    <section className="relative py-16 sm:py-24 lg:py-32 overflow-hidden">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 mb-10 sm:mb-14 lg:mb-16">
           <div className="flex flex-col gap-6">
             <SectionLabel label={t.testimonials.label} />
             <motion.h2
@@ -136,7 +136,7 @@ const TestimonialsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: index * 0.12 }}
-              className="snap-center flex-none w-[min(80vw,320px)] md:w-auto glass-panel rounded-3xl p-7 md:p-8 flex flex-col gap-6 transition-all duration-500 md:hover:-translate-y-1 hover:border-primary/25 cursor-default"
+              className="snap-center flex-none w-[min(84vw,320px)] md:w-auto glass-panel rounded-3xl p-6 sm:p-7 md:p-8 flex flex-col gap-6 transition-all duration-500 md:hover:-translate-y-1 hover:border-primary/25 cursor-default"
             >
               <TestimonialCard
                 review={review}

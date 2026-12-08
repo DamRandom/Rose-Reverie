@@ -11,7 +11,7 @@ const AboutSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="relative py-32 lg:py-40 overflow-hidden">
+    <section id="about" className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
       {/* Decorative large number */}
       <div
         aria-hidden="true"
@@ -26,8 +26,8 @@ const AboutSection = () => {
         01
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-24 items-center">
           {/* ── Images (Single responsive overlapping collage) ── */}
           <div className="relative h-[min(75vw,400px)] lg:h-[620px]">
             {/* Main large image */}
@@ -106,7 +106,7 @@ const AboutSection = () => {
           </div>
 
           {/* ── Right: Text ─────────────────────── */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6 lg:gap-8">
             <SectionLabel label={t.about.label} />
 
             <motion.h2

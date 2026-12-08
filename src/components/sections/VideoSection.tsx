@@ -125,7 +125,7 @@ const VideoSection = () => {
   );
 
   return (
-    <section className="relative py-32 lg:py-40 overflow-hidden">
+    <section className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
       {/* Ambient glow */}
       <div
         aria-hidden="true"
@@ -149,9 +149,9 @@ const VideoSection = () => {
         03
       </div>
 
-      <div className="container mx-auto px-8 lg:px-16 relative z-10">
+      <div className="container mx-auto px-5 sm:px-8 lg:px-16 relative z-10">
         {/* Header */}
-        <div className="flex flex-col items-center text-center gap-6 mb-20">
+        <div className="flex flex-col items-center text-center gap-5 sm:gap-6 mb-10 sm:mb-16 lg:mb-20">
           <SectionLabel label={t.videos.label} align="center" />
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -185,7 +185,7 @@ const VideoSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: i * 0.15 }}
-              className="snap-center flex-none w-[min(80vw,320px)] md:w-auto relative group flex flex-col gap-6"
+              className="snap-center flex-none w-[min(82vw,310px)] md:w-auto relative group flex flex-col gap-5 sm:gap-6"
             >
               <VideoCard item={item} index={i} />
             </motion.div>
