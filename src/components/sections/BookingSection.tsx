@@ -3,10 +3,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Scissors,
   CheckCircle,
   ChevronRight,
-  Users,
   Clock,
   AlertCircle,
 } from "lucide-react";
@@ -485,12 +483,7 @@ const BookingSection = () => {
                   exit={{ opacity: 0, x: -20 }}
                   className="flex flex-col flex-1"
                 >
-                  <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-                    <Scissors
-                      size={20}
-                      aria-hidden="true"
-                      style={{ color: "var(--color-primary-text)" }}
-                    />
+                  <h3 className="font-serif text-2xl mb-6">
                     {t.booking.selectService}
                   </h3>
 
@@ -587,12 +580,7 @@ const BookingSection = () => {
                   exit={{ opacity: 0, x: -20 }}
                   className="flex flex-col flex-1"
                 >
-                  <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-                    <Users
-                      size={20}
-                      aria-hidden="true"
-                      style={{ color: "var(--color-primary-text)" }}
-                    />
+                  <h3 className="font-serif text-2xl mb-6">
                     {t.booking.selectProfessional}
                   </h3>
 

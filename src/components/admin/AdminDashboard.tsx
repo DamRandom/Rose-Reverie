@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import {
   Calendar,
   List,
@@ -9,11 +9,11 @@ import {
   Plus,
   RotateCcw,
   LogOut,
-  ExternalLink,
   ChevronLeft,
   ChevronRight,
   Search,
 } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import {
   getSharedBookingRuntime,
   type Appointment,
@@ -298,15 +298,17 @@ export default function AdminDashboard() {
       >
         <div className="container mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <span className="font-serif text-2xl font-light tracking-wider">
-              ROSÉ{" "}
-              <em
-                className="italic"
-                style={{ color: "var(--color-primary-text)" }}
-              >
-                Admin
-              </em>
-            </span>
+            <div className="relative w-40 h-10 sm:w-48 sm:h-12 shrink-0">
+              <span className="sr-only">{siteConfig.name}</span>
+              <Image
+                src={siteConfig.logo.horizontal}
+                alt={siteConfig.name}
+                fill
+                sizes="(max-width: 640px) 160px, 192px"
+                className="object-contain object-left"
+                priority
+              />
+            </div>
             <span
               className="px-2.5 py-1 rounded-full font-sans text-[0.6rem] uppercase tracking-[0.2em]"
               style={{
@@ -338,11 +340,6 @@ export default function AdminDashboard() {
               <RotateCcw size={13} aria-hidden="true" />
               Reset Demo
             </button>
-
-            <Link href="/" className="btn-ghost !py-2.5 !px-4">
-              <ExternalLink size={13} aria-hidden="true" />
-              Public Site
-            </Link>
 
             <button
               type="button"
