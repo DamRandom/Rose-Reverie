@@ -3,15 +3,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Calendar,
   Scissors,
   CheckCircle,
   ChevronRight,
   Users,
   Clock,
-  Sparkles,
-  User,
-  FileCheck,
   AlertCircle,
 } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -625,34 +621,19 @@ const BookingSection = () => {
                             : "transparent",
                       }}
                     >
-                      <div className="flex items-center gap-4">
-                        <div
-                          aria-hidden="true"
-                          className="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
-                          style={{
-                            background: "rgba(166,101,101,0.15)",
-                            border: "1px solid rgba(166,101,101,0.3)",
-                          }}
+                      <div className="flex flex-col gap-0.5">
+                        <p
+                          className="font-serif text-lg font-light"
+                          style={{ color: "var(--color-fg)" }}
                         >
-                          <Sparkles
-                            size={18}
-                            style={{ color: "var(--color-primary-text)" }}
-                          />
-                        </div>
-                        <div>
-                          <p
-                            className="font-serif text-lg font-light"
-                            style={{ color: "var(--color-fg)" }}
-                          >
-                            {t.booking.anyProfessionalTitle}
-                          </p>
-                          <p
-                            className="font-sans text-xs mt-0.5"
-                            style={{ color: "var(--color-muted)" }}
-                          >
-                            {t.booking.anyProfessionalDesc}
-                          </p>
-                        </div>
+                          {t.booking.anyProfessionalTitle}
+                        </p>
+                        <p
+                          className="font-sans text-xs"
+                          style={{ color: "var(--color-muted)" }}
+                        >
+                          {t.booking.anyProfessionalDesc}
+                        </p>
                       </div>
                       {selectedProId === ANY_PROFESSIONAL_ID && (
                         <CheckCircle
@@ -772,12 +753,7 @@ const BookingSection = () => {
                   exit={{ opacity: 0, x: -20 }}
                   className="flex flex-col flex-1"
                 >
-                  <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-                    <Calendar
-                      size={20}
-                      aria-hidden="true"
-                      style={{ color: "var(--color-primary-text)" }}
-                    />
+                  <h3 className="font-serif text-2xl mb-6">
                     {t.booking.selectDate}
                   </h3>
 
@@ -898,12 +874,7 @@ const BookingSection = () => {
                   exit={{ opacity: 0, x: -20 }}
                   className="flex flex-col flex-1"
                 >
-                  <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-                    <User
-                      size={20}
-                      aria-hidden="true"
-                      style={{ color: "var(--color-primary-text)" }}
-                    />
+                  <h3 className="font-serif text-2xl mb-6">
                     {t.booking.customerTitle}
                   </h3>
 
@@ -1045,12 +1016,7 @@ const BookingSection = () => {
                   exit={{ opacity: 0, x: -20 }}
                   className="flex flex-col flex-1"
                 >
-                  <h3 className="font-serif text-2xl mb-6 flex items-center gap-3">
-                    <FileCheck
-                      size={20}
-                      aria-hidden="true"
-                      style={{ color: "var(--color-primary-text)" }}
-                    />
+                  <h3 className="font-serif text-2xl mb-6">
                     {t.booking.summaryTitle}
                   </h3>
 

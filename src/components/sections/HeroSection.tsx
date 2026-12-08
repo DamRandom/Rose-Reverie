@@ -195,31 +195,6 @@ const HeroSection = () => {
           </p>
         </motion.div>
       </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-10 left-8 sm:left-14 lg:left-20 flex items-center gap-3 z-10"
-      >
-        <motion.div
-          animate={{ scaleY: [1, 1.4, 1] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="w-px h-10 origin-top"
-          style={{
-            background:
-              "linear-gradient(to bottom, var(--color-primary), transparent)",
-          }}
-        />
-        <span
-          className="font-sans text-[0.65rem] uppercase tracking-[0.25em]"
-          style={{ color: "var(--color-muted)" }}
-        >
-          {t.hero.scroll}
-        </span>
-      </motion.div>
     </section>
   );
 };

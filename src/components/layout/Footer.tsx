@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { FaInstagram, FaTiktok, FaFacebook } from "react-icons/fa";
 import { useLanguage } from "@/context/LanguageContext";
 import { siteConfig } from "@/config/site";
@@ -42,21 +44,19 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 mb-16">
           {/* Brand */}
           <div className="md:col-span-5 flex flex-col gap-6">
-            <div>
-              <p
-                className="font-serif text-3xl font-light tracking-widest"
-                style={{ color: "var(--color-fg)" }}
-              >
-                ROSÉ
-                <span
-                  className="italic font-light"
-                  style={{ color: "var(--color-primary-text)" }}
-                >
-                  {" "}
-                  Reverie
-                </span>
-              </p>
-            </div>
+            <Link
+              href="/"
+              className="group flex items-center relative w-48 h-12 sm:w-56 sm:h-14"
+            >
+              <span className="sr-only">{siteConfig.name}</span>
+              <Image
+                src={siteConfig.logo.horizontal}
+                alt={siteConfig.name}
+                fill
+                sizes="(max-width: 640px) 192px, 224px"
+                className="object-contain object-left"
+              />
+            </Link>
             <p
               className="font-sans text-sm leading-loose max-w-xs"
               style={{ color: "var(--color-muted)" }}
