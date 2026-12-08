@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
+import { siteConfig } from "@/config/site";
 
 const AboutSection = () => {
   const { t } = useLanguage();
@@ -39,7 +40,7 @@ const AboutSection = () => {
               style={{ boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}
             >
               <Image
-                src="/images/Pink&White/5a199921-7783-4d04-890c-8ee34c032a99.jpg"
+                src={siteConfig.media.aboutMainImage}
                 alt={t.about.mainImageAlt}
                 fill
                 sizes="(max-width: 1024px) 68vw, 38vw"
@@ -68,7 +69,7 @@ const AboutSection = () => {
               }}
             >
               <Image
-                src="/images/Pink&White/pink-hair-1450045.jpg"
+                src={siteConfig.media.aboutDetailImage}
                 alt={t.about.detailImageAlt}
                 fill
                 sizes="(max-width: 1024px) 50vw, 28vw"

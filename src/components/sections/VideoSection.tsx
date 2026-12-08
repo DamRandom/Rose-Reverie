@@ -5,24 +5,9 @@ import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
+import { siteConfig } from "@/config/site";
 
-const VIDEO_MEDIA = [
-  {
-    src: "/videos/video1.mp4",
-    poster: "/images/Pink&White/girl-2189247.jpg",
-    numeral: "01",
-  },
-  {
-    src: "/videos/video2.mp4",
-    poster: "/images/Pink&White/5a199921-7783-4d04-890c-8ee34c032a99.jpg",
-    numeral: "02",
-  },
-  {
-    src: "/videos/video3.mp4",
-    poster: "/images/Pink&White/pink-hair-1450045.jpg",
-    numeral: "03",
-  },
-] as const;
+const VIDEO_MEDIA = siteConfig.media.videos;
 
 interface VideoCardProps {
   item: { subtitle: string; title: string; ariaLabel: string };

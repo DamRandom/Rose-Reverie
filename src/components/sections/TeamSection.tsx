@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
+import { siteConfig } from "@/config/site";
 
-const INITIALS = ["SL", "CD", "IM"] as const;
+const INITIALS = siteConfig.demoShowcase.teamInitials;
 const DELAYS = [0, 0.15, 0.3] as const;
-const NAMES = ["Sophie Laurent", "Camille Dubois", "Isabelle Morel"] as const;
+const NAMES = siteConfig.demoShowcase.teamNames;
 
 interface TeamCardProps {
   member: { role: string; specialty: string };

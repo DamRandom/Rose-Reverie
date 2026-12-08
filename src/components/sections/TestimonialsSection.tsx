@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSnapCarousel } from "@/hooks/useSnapCarousel";
+import { siteConfig } from "@/config/site";
 
-const TESTIMONIAL_NAMES = ["Élodie Martin", "Luc Moreau", "Claire Bernard"] as const;
-const TESTIMONIAL_INITIALS = ["É", "L", "C"] as const;
+const TESTIMONIAL_NAMES = siteConfig.demoShowcase.testimonialNames;
+const TESTIMONIAL_INITIALS = siteConfig.demoShowcase.testimonialInitials;
 
 interface ReviewItem {
   comment: string;

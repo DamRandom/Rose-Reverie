@@ -11,6 +11,7 @@ import type {
   Weekday,
 } from "../../domain/models";
 import { addDaysToDate, localDateTimeToIso } from "../../engine/timeUtils";
+import { siteConfig } from "../../../config/site";
 
 export interface DemoSeedSnapshot {
   salonSettings: SalonSettings;
@@ -25,25 +26,13 @@ export interface DemoSeedSnapshot {
 
 export const DEMO_SALON_SETTINGS: SalonSettings = {
   id: "salon_rose_reverie_demo",
-  name: "Rosé Reverie",
+  name: siteConfig.name,
   description:
     "Demonstration luxury hair & beauty salon — all records are local browser demo data.",
-  email: "contact@rose-reverie.example",
-  phone: null,
-  whatsappNumber: null,
-  timezone: "Europe/Paris",
-  currency: "EUR",
-  slotIntervalMinutes: 15,
-  minAdvanceBookingMinutes: 60,
-  maxAdvanceBookingDays: 60,
-  defaultBufferMinutes: 0,
-  autoConfirmWebsiteBookings: false,
-  cancellationPolicy:
-    "Demo policy: appointments may be cancelled or rescheduled up to 24 hours in advance.",
-  cancellationWindowHours: 24,
-  depositsEnabled: false,
-  defaultDepositType: "PERCENTAGE",
-  defaultDepositValue: 20,
+  email: siteConfig.contact.email,
+  phone: siteConfig.contact.phone,
+  whatsappNumber: siteConfig.contact.whatsappNumber,
+  ...siteConfig.bookingDefaults,
 };
 
 export const DEMO_PROFESSIONALS: Professional[] = [

@@ -8,10 +8,11 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { dictionaries, Locale } from "@/locales/dictionaries";
+import { siteConfig } from "@/config/site";
 
 const STORAGE_KEY = "rose-lang";
-const VALID_LOCALES: readonly Locale[] = ["fr", "en", "es"];
-const DEFAULT_LOCALE: Locale = "fr";
+const VALID_LOCALES: readonly Locale[] = siteConfig.supportedLocales;
+const DEFAULT_LOCALE: Locale = siteConfig.defaultLocale;
 
 interface LanguageContextProps {
   locale: Locale;

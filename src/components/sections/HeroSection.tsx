@@ -141,7 +141,7 @@ const HeroSection = () => {
         className="absolute inset-0 lg:left-1/2 lg:w-1/2 h-full"
       >
         <Image
-          src="/images/Pink&White/woman-2593366.jpg"
+          src={siteConfig.media.heroImage}
           alt={t.hero.imageAlt}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"

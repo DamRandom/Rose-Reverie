@@ -23,6 +23,8 @@ try {
       "--esModuleInterop",
       "--strict",
       "--skipLibCheck",
+      "--rootDir",
+      "src",
       "--outDir",
       tempDir,
       "src/booking/__tests__/bookingEngine.test.ts",
@@ -32,6 +34,7 @@ try {
 
   const compiledTest = path.join(
     tempDir,
+    "booking",
     "__tests__",
     "bookingEngine.test.js"
   );
