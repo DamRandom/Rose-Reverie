@@ -3,6 +3,36 @@
 import React from "react";
 import { motion } from "framer-motion";
 
+export const SpinnerMark = ({ sizeClass = "w-10 h-10 sm:w-14 sm:h-14" }: { sizeClass?: string }) => (
+  <div className={`relative ${sizeClass} flex items-center justify-center`} aria-hidden="true">
+    {/* Outer rotating ring */}
+    <motion.div
+      animate={{ rotate: 360 }}
+      transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+      className="absolute inset-0 rounded-full"
+      style={{
+        border: "1px solid transparent",
+        borderTop: "1px solid var(--color-primary)",
+        borderRight: "1px solid var(--color-accent)",
+      }}
+    />
+    {/* Inner pulsing ring */}
+    <motion.div
+      animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
+      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      className="absolute inset-2 rounded-full"
+      style={{ border: "1px solid var(--color-primary)" }}
+    />
+    {/* Center dot */}
+    <motion.div
+      animate={{ scale: [1, 1.2, 1] }}
+      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+      className="w-1.5 h-1.5 rounded-full"
+      style={{ background: "var(--color-primary)" }}
+    />
+  </div>
+);
+
 const Spinner = () => (
   <motion.div
     initial={{ opacity: 0 }}
@@ -12,33 +42,7 @@ const Spinner = () => (
     style={{ background: "var(--color-bg)" }}
   >
     {/* Animated logo mark */}
-    <div className="relative w-24 h-24 flex items-center justify-center">
-      {/* Outer rotating ring */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-0 rounded-full"
-        style={{
-          border: "1px solid transparent",
-          borderTop: "1px solid var(--color-primary)",
-          borderRight: "1px solid var(--color-accent)",
-        }}
-      />
-      {/* Inner pulsing ring */}
-      <motion.div
-        animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-3 rounded-full"
-        style={{ border: "1px solid var(--color-primary)" }}
-      />
-      {/* Center dot */}
-      <motion.div
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-        className="w-2 h-2 rounded-full"
-        style={{ background: "var(--color-primary)" }}
-      />
-    </div>
+    <SpinnerMark sizeClass="w-24 h-24" />
 
     {/* Brand name */}
     <motion.div

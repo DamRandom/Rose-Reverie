@@ -73,9 +73,9 @@ const Navbar = () => {
     <>
       <motion.nav
         aria-label={t.nav.mainNavLabel}
-        initial={{ y: -100, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="fixed z-50 top-0 left-0 right-0 w-full transition-all duration-500 pt-[max(0.75rem,env(safe-area-inset-top))]"
         style={{
           background: scrolled ? "rgba(24, 37, 38, 0.88)" : "transparent",

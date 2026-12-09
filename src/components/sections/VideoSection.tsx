@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { SpinnerMark } from "@/components/ui/Spinner";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 import { siteConfig } from "@/config/site";
 
 const VIDEO_MEDIA = siteConfig.media.videos;
@@ -15,12 +15,36 @@ interface VideoCardProps {
 }
 
 const VideoCard = ({ item, index }: VideoCardProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const media = VIDEO_MEDIA[index];
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
+  // Progressive loading: only fetch video bytes once near the viewport
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          loadObserver.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+
+    loadObserver.observe(container);
+    return () => loadObserver.disconnect();
+  }, []);
+
+  // Autoplay/pause when visible (respecting reduced-motion)
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !shouldLoad) return;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -39,35 +63,68 @@ const VideoCard = ({ item, index }: VideoCardProps) => {
           }
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [shouldLoad]);
 
   return (
     <>
       {/* Video Container */}
       <div
-        className="relative overflow-hidden rounded-[2rem]"
+        ref={containerRef}
+        className="relative overflow-hidden rounded-2xl md:rounded-[2rem]"
         style={{
           aspectRatio: "9/14",
+          background: "rgba(24, 37, 38, 0.72)",
           border: "1px solid rgba(166,101,101,0.15)",
           boxShadow: "0 10px 40px -10px rgba(0,0,0,0.2)",
         }}
       >
+        {/* Rosé Reverie spinner while video loads (no intermediate poster image) */}
+        {!isReady && !hasError && (
+          <div
+            role="status"
+            aria-label={item.ariaLabel}
+            className="absolute inset-0 z-10 flex items-center justify-center"
+            style={{ background: "rgba(24, 37, 38, 0.72)" }}
+          >
+            <SpinnerMark sizeClass="w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14" />
+          </div>
+        )}
+
+        {/* Graceful fallback if video fails to load */}
+        {hasError && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center px-2 text-center">
+            <span
+              className="font-sans text-[0.6rem] uppercase tracking-[0.16em]"
+              style={{ color: "var(--color-muted)" }}
+            >
+              {item.title}
+            </span>
+          </div>
+        )}
+
         <video
           ref={videoRef}
-          src={media.src}
-          poster={media.poster}
+          src={shouldLoad ? media.src : undefined}
           aria-label={item.ariaLabel}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${
+            isReady ? "opacity-100" : "opacity-0"
+          }`}
           muted
           loop
           playsInline
           controls
-          preload="metadata"
+          preload={shouldLoad ? "auto" : "none"}
+          onLoadedData={() => setIsReady(true)}
+          onCanPlay={() => setIsReady(true)}
+          onError={() => {
+            setHasError(true);
+            setIsReady(false);
+          }}
         />
         {/* Hover overlay glow */}
         <div
@@ -82,16 +139,16 @@ const VideoCard = ({ item, index }: VideoCardProps) => {
       </div>
 
       {/* Typography / Meta */}
-      <div className="flex items-start justify-between px-2">
-        <div className="flex flex-col gap-2">
+      <div className="flex items-start justify-between px-0.5 sm:px-2">
+        <div className="flex flex-col gap-1 sm:gap-2 min-w-0">
           <p
-            className="font-sans text-[0.65rem] uppercase tracking-[0.3em]"
+            className="font-sans text-[0.52rem] sm:text-[0.65rem] uppercase tracking-[0.12em] sm:tracking-[0.3em] truncate"
             style={{ color: "var(--color-primary-text)" }}
           >
             {item.subtitle}
           </p>
           <h3
-            className="font-serif text-xl sm:text-2xl font-light"
+            className="font-serif text-sm sm:text-lg md:text-2xl font-light leading-tight"
             style={{ color: "var(--color-fg)" }}
           >
             {item.title}
@@ -99,7 +156,7 @@ const VideoCard = ({ item, index }: VideoCardProps) => {
         </div>
         <div
           aria-hidden="true"
-          className="font-serif text-2xl font-light leading-none"
+          className="hidden md:block font-serif text-2xl font-light leading-none shrink-0"
           style={{ color: "rgba(166,101,101,0.3)" }}
         >
           {media.numeral}
@@ -109,7 +166,7 @@ const VideoCard = ({ item, index }: VideoCardProps) => {
       {/* Animated line */}
       <div
         aria-hidden="true"
-        className="h-px w-0 group-hover:w-full transition-all duration-700 ease-out mx-2"
+        className="hidden md:block h-px w-0 group-hover:w-full transition-all duration-700 ease-out mx-2"
         style={{
           background: "linear-gradient(to right, var(--color-primary), transparent)",
         }}
@@ -120,9 +177,6 @@ const VideoCard = ({ item, index }: VideoCardProps) => {
 
 const VideoSection = () => {
   const { t } = useLanguage();
-  const { scrollRef, activeIndex, scrollTo } = useSnapCarousel(
-    t.videos.items.length
-  );
 
   return (
     <section className="relative py-16 sm:py-24 lg:py-40 overflow-hidden">
@@ -169,53 +223,19 @@ const VideoSection = () => {
           </motion.h2>
         </div>
 
-        {/* Single responsive container: mobile snap-carousel -> desktop 3-col grid */}
-        <div
-          ref={scrollRef}
-          className="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 md:gap-8 lg:gap-12 md:overflow-visible md:pb-0"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
+        {/* Simultaneous 3-column composition on mobile and desktop */}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-8 lg:gap-12">
           {t.videos.items.map((item, i) => (
             <motion.div
               key={VIDEO_MEDIA[i].src}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.15 }}
-              className="snap-center flex-none w-[min(82vw,310px)] md:w-auto relative group flex flex-col gap-5 sm:gap-6"
+              transition={{ duration: 0.7, delay: i * 0.12 }}
+              className="relative group flex flex-col gap-2.5 sm:gap-4 md:gap-6 min-w-0"
             >
               <VideoCard item={item} index={i} />
             </motion.div>
-          ))}
-        </div>
-
-        {/* Mobile pagination dots */}
-        <div className="flex md:hidden justify-center gap-1 mt-4">
-          {t.videos.items.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => scrollTo(i)}
-              aria-label={`${t.videos.goToSlide} ${i + 1}`}
-              aria-current={activeIndex === i ? "true" : undefined}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center"
-            >
-              <span
-                aria-hidden="true"
-                className="block transition-all duration-300 rounded-full"
-                style={{
-                  width: activeIndex === i ? "2rem" : "0.5rem",
-                  height: "0.5rem",
-                  background:
-                    activeIndex === i
-                      ? "var(--color-primary)"
-                      : "rgba(166,101,101,0.25)",
-                }}
-              />
-            </button>
           ))}
         </div>
       </div>

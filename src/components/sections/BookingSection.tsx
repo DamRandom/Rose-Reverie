@@ -513,7 +513,11 @@ const BookingSection = () => {
                   <div
                     role="group"
                     aria-label={t.booking.selectService}
-                    className="flex flex-col gap-3 flex-1"
+                    className="flex overflow-x-auto gap-3 pb-2 snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:flex-col md:overflow-visible flex-1"
+                    style={{
+                      scrollbarWidth: "none",
+                      msOverflowStyle: "none",
+                    }}
                   >
                     {services.map((srv) => {
                       const isSelected = selectedServiceId === srv.id;
@@ -527,7 +531,7 @@ const BookingSection = () => {
                             setSelectedTime("");
                           }}
                           aria-pressed={isSelected}
-                          className="flex items-start justify-between gap-4 p-4 rounded-2xl border text-left transition-all"
+                          className="snap-start flex-none w-[min(78vw,290px)] md:w-full flex flex-col gap-2 p-4 rounded-2xl border text-left transition-all"
                           style={{
                             borderColor: isSelected
                               ? "var(--color-primary)"
@@ -537,42 +541,47 @@ const BookingSection = () => {
                               : "transparent",
                           }}
                         >
-                          <div className="flex flex-col gap-1">
+                          {/* Row 1: Title left + Price right */}
+                          <div className="flex items-baseline justify-between gap-3 w-full">
                             <span
-                              className="font-serif text-lg font-light"
+                              className="font-serif text-lg font-light leading-snug"
                               style={{ color: "var(--color-fg)" }}
                             >
                               {copy.name}
                             </span>
-                            <span
-                              className="font-sans text-xs leading-relaxed"
-                              style={{ color: "var(--color-muted)" }}
-                            >
-                              {copy.desc}
-                            </span>
-                            <span
-                              className="inline-flex items-center gap-2 font-sans text-[0.65rem] uppercase tracking-[0.18em] mt-1"
-                              style={{ color: "var(--color-primary-text)" }}
-                            >
-                              <Clock size={12} aria-hidden="true" />
-                              {srv.durationMinutes} {t.booking.minutesUnit}
+                            <span className="inline-flex items-center gap-1.5 shrink-0">
+                              <span
+                                className="font-serif text-lg font-light"
+                                style={{ color: "var(--color-fg)" }}
+                              >
+                                {formatPrice(srv.price, currency)}
+                              </span>
+                              {isSelected && (
+                                <CheckCircle
+                                  size={15}
+                                  aria-hidden="true"
+                                  style={{ color: "var(--color-primary-text)" }}
+                                />
+                              )}
                             </span>
                           </div>
-                          <div className="flex flex-col items-end gap-2 shrink-0">
-                            <span
-                              className="font-serif text-lg font-light"
-                              style={{ color: "var(--color-fg)" }}
-                            >
-                              {formatPrice(srv.price, currency)}
-                            </span>
-                            {isSelected && (
-                              <CheckCircle
-                                size={16}
-                                aria-hidden="true"
-                                style={{ color: "var(--color-primary-text)" }}
-                              />
-                            )}
-                          </div>
+
+                          {/* Row 2: Full-width description */}
+                          <span
+                            className="font-sans text-xs leading-relaxed w-full"
+                            style={{ color: "var(--color-muted)" }}
+                          >
+                            {copy.desc}
+                          </span>
+
+                          {/* Row 3: Compact duration */}
+                          <span
+                            className="inline-flex items-center gap-1.5 font-sans text-[0.65rem] uppercase tracking-[0.18em] mt-auto pt-0.5"
+                            style={{ color: "var(--color-primary-text)" }}
+                          >
+                            <Clock size={12} aria-hidden="true" />
+                            {srv.durationMinutes} {t.booking.minutesUnit}
+                          </span>
                         </button>
                       );
                     })}

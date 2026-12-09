@@ -6,11 +6,15 @@ import { motion } from "framer-motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { useLanguage } from "@/context/LanguageContext";
 import { useBooking } from "@/context/BookingContext";
+import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 import { FEATURED_SERVICES } from "@/data/services";
 
 const ServicesSection = () => {
   const { t } = useLanguage();
   const { startBookingWithService } = useBooking();
+  const { scrollRef, activeIndex, scrollTo } = useSnapCarousel(
+    FEATURED_SERVICES.length
+  );
 
   const [primaryService, ...secondaryServices] = FEATURED_SERVICES;
   const primaryCopy = t.services.catalog[primaryService.id];
@@ -73,8 +77,116 @@ const ServicesSection = () => {
           </motion.p>
         </div>
 
-        {/* Magazine Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+        {/* Mobile Horizontal Snap Carousel (< md) */}
+        <div className="md:hidden">
+          <div
+            ref={scrollRef}
+            className="flex overflow-x-auto gap-4 pb-3 snap-x snap-mandatory -mx-5 px-5"
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+            }}
+          >
+            {FEATURED_SERVICES.map((service) => {
+              const copy = t.services.catalog[service.id];
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => startBookingWithService(service.id)}
+                  aria-label={`${t.services.bookAriaPrefix}: ${copy.name}`}
+                  className="snap-center flex-none w-[min(82vw,310px)] h-[380px] group relative rounded-3xl overflow-hidden cursor-pointer text-left active:scale-[0.99] transition-transform"
+                >
+                  <Image
+                    src={service.image}
+                    alt={copy.name}
+                    fill
+                    sizes="82vw"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(24,37,38,0.95) 0%, rgba(24,37,38,0.45) 52%, transparent 100%)",
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-5 right-5 font-serif text-4xl font-light leading-none select-none"
+                    style={{ color: "rgba(166,101,101,0.24)" }}
+                  >
+                    {service.numeral}
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <p
+                      className="font-sans text-[0.65rem] uppercase tracking-[0.24em] mb-2"
+                      style={{ color: "var(--color-primary-text)" }}
+                    >
+                      {copy.subtitle}
+                    </p>
+                    <h3
+                      className="font-serif text-2xl font-light mb-2.5"
+                      style={{ color: "var(--color-fg)" }}
+                    >
+                      {copy.name}
+                    </h3>
+                    <p
+                      className="font-sans text-xs leading-relaxed"
+                      style={{ color: "var(--color-muted)" }}
+                    >
+                      {copy.desc}
+                    </p>
+                    <div className="mt-4">
+                      <span
+                        className="inline-flex items-center gap-3 font-sans text-[0.65rem] uppercase tracking-[0.2em]"
+                        style={{ color: "var(--color-primary-text)" }}
+                      >
+                        {t.services.btn}
+                        <span
+                          aria-hidden="true"
+                          className="block w-5 h-px"
+                          style={{ background: "currentColor" }}
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Subtle horizontal scroll pagination indicator */}
+          <div className="flex justify-center gap-1 mt-3">
+            {FEATURED_SERVICES.map((service, i) => (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => scrollTo(i)}
+                aria-label={`${t.services.catalog[service.id].name} (${i + 1}/${FEATURED_SERVICES.length})`}
+                aria-current={activeIndex === i ? "true" : undefined}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block transition-all duration-300 rounded-full"
+                  style={{
+                    width: activeIndex === i ? "2rem" : "0.5rem",
+                    height: "0.5rem",
+                    background:
+                      activeIndex === i
+                        ? "var(--color-primary)"
+                        : "rgba(166,101,101,0.25)",
+                  }}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Magazine Grid (md+, unchanged) */}
+        <div className="hidden md:grid md:grid-cols-12 gap-4 md:gap-5">
           {/* Large card — col 1–7 */}
           <motion.button
             type="button"
